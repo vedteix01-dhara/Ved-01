@@ -1,0 +1,59 @@
+'use client';
+import { usePathname } from 'next/navigation';
+import { Bell, Search } from 'lucide-react';
+
+import { SidebarTrigger } from '@/components/ui/sidebar';
+import { UserNav } from './user-nav';
+import { Input } from '../ui/input';
+import { Button } from '../ui/button';
+
+const pathToTitleMap: Record<string, string> = {
+  '/employee': 'Employee Dashboard',
+  '/boss': 'Boss Dashboard',
+  '/admin': 'Admin Dashboard',
+  '/admin/policies': 'Policy Settings',
+  '/super-admin': 'Super Admin Dashboard',
+};
+
+function getTitleForPath(path: string): string {
+  // First, check for exact matches
+  if (pathToTitleMap[path]) {
+    return pathToTitleMap[path];
+  }
+  // Then, check for base paths
+  const basePath = '/' + path.split('/')[1];
+  if (pathToTitleMap[basePath]) {
+    return pathToTitleMap[basePath];
+  }
+  // Fallback title
+  return 'Dashboard';
+}
+
+export function Header() {
+  const pathname = usePathname();
+  const title = getTitleForPath(pathname);
+
+  return (
+    <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 backdrop-blur-sm px-4 md:px-6">
+      <div className="md:hidden">
+        <SidebarTrigger />
+      </div>
+      <h1 className="font-headline text-xl md:text-2xl font-semibold">{title}</h1>
+      <div className="ml-auto flex items-center gap-4">
+        <form className="relative ml-auto flex-1 sm:flex-initial">
+          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Input
+            type="search"
+            placeholder="Search..."
+            className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
+          />
+        </form>
+        <Button variant="ghost" size="icon" className="rounded-full">
+            <Bell className="h-5 w-5" />
+            <span className="sr-only">Toggle notifications</span>
+        </Button>
+        <UserNav />
+      </div>
+    </header>
+  );
+}
