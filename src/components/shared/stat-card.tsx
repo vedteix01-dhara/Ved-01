@@ -1,12 +1,13 @@
 import type { LucideIcon } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import React from 'react';
 
 type StatCardProps = {
   title: string;
   value: string;
   icon: LucideIcon;
-  description?: string;
+  description?: React.ReactNode;
   className?: string;
 };
 
@@ -19,7 +20,7 @@ export function StatCard({ title, value, icon: Icon, description, className }: S
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-bold">{value}</div>
-        {description && <p className="text-xs text-muted-foreground">{description}</p>}
+        {description && <div className="text-xs text-muted-foreground">{description}</div>}
       </CardContent>
     </Card>
   );
