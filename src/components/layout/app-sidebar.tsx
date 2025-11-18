@@ -36,7 +36,7 @@ const employeeLinks = [
 
 const bossLinks = [
   { href: '/boss', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '#', icon: GanttChartSquare, label: 'Activity Timeline' },
+  { href: '/boss/activity-timeline', icon: GanttChartSquare, label: 'Activity Timeline' },
   { href: '#', icon: Users, label: 'Team List' },
 ];
 
@@ -67,6 +67,9 @@ const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string 
 function getRoleConfig(pathname: string) {
     if (pathname.startsWith('/admin/')) {
         return pathToRoleMap['/admin'];
+    }
+    if (pathname.startsWith('/boss/')) {
+        return pathToRoleMap['/boss'];
     }
     const basePath = '/' + (pathname.split('/')[1] || '');
     return pathToRoleMap[basePath] || { links: [], role: 'User' };
