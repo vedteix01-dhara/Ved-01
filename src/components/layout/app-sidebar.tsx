@@ -29,31 +29,31 @@ import { ThemeToggle } from '../shared/theme-toggle';
 
 const employeeLinks = [
   { href: '/employee', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/employee/screenshots', icon: GanttChartSquare, label: 'Screenshots' },
-  { href: '/employee/activity', icon: Activity, label: 'Activity Graph' },
+  { href: '#', icon: GanttChartSquare, label: 'Screenshots' },
+  { href: '#', icon: Activity, label: 'Activity Graph' },
 ];
 
 const bossLinks = [
   { href: '/boss', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/boss/timeline', icon: GanttChartSquare, label: 'Activity Timeline' },
-  { href: '/boss/team', icon: Users, label: 'Team List' },
+  { href: '#', icon: GanttChartSquare, label: 'Activity Timeline' },
+  { href: '#', icon: Users, label: 'Team List' },
 ];
 
 const adminLinks = [
   { href: '/admin', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/admin/users', icon: Users, label: 'User Management' },
-  { href: '/admin/teams', icon: Building, label: 'Team Management' },
+  { href: '#', icon: Users, label: 'User Management' },
+  { href: '#', icon: Building, label: 'Team Management' },
   { href: '/admin/policies', icon: Shield, label: 'Policy Settings' },
-  { href: '/admin/logs', icon: FileText, label: 'Logs' },
-  { href: '/admin/export', icon: Briefcase, label: 'Export Data' },
+  { href: '#', icon: FileText, label: 'Logs' },
+  { href: '#', icon: Briefcase, label: 'Export Data' },
 ];
 
 const superAdminLinks = [
   { href: '/super-admin', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/super-admin/policies', icon: Globe, label: 'Global Policies' },
-  { href: '/super-admin/audits', icon: ShieldCheck, label: 'Audit Logs' },
-  { href: '/super-admin/roles', icon: User, label: 'Role Management' },
-  { href: '/super-admin/settings', icon: Cog, label: 'Global Settings' },
+  { href: '#', icon: Globe, label: 'Global Policies' },
+  { href: '#', icon: ShieldCheck, label: 'Audit Logs' },
+  { href: '#', icon: User, label: 'Role Management' },
+  { href: '#', icon: Cog, label: 'Global Settings' },
 ];
 
 const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string }> = {
@@ -87,17 +87,14 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarMenu>
           {links.map((link) => (
-            <SidebarMenuItem key={link.href}>
-              <Link href={link.href} passHref>
+            <SidebarMenuItem key={link.label}>
+              <Link href={link.href}>
                 <SidebarMenuButton
-                  asChild
                   isActive={pathname === link.href}
                   tooltip={link.label}
                 >
-                  <span>
-                    <link.icon />
-                    <span>{link.label}</span>
-                  </span>
+                  <link.icon />
+                  <span>{link.label}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
