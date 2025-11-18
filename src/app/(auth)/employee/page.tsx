@@ -89,7 +89,7 @@ export default function EmployeeDashboard() {
                   cursor={false}
                   content={<ChartTooltipContent indicator="dot" />}
                 />
-                <Bar dataKey="activity" fill="var(--color-accent)" radius={8} />
+                <Bar dataKey="activity" fill="var(--color-primary)" radius={8} />
               </BarChart>
             </ChartContainer>
           </CardContent>

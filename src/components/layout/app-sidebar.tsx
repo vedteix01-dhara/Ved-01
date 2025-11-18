@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   User,
   Users,
+  Video,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -29,7 +30,7 @@ import { ThemeToggle } from '../shared/theme-toggle';
 
 const employeeLinks = [
   { href: '/employee', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '#', icon: GanttChartSquare, label: 'Screenshots' },
+  { href: '#', icon: Video, label: 'Screenshots' },
   { href: '#', icon: Activity, label: 'Activity Graph' },
 ];
 
@@ -63,24 +64,32 @@ const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string 
   '/super-admin': { links: superAdminLinks, role: 'Super Admin' },
 };
 
+function getRoleConfig(pathname: string) {
+    if (pathname.startsWith('/admin/')) {
+        return pathToRoleMap['/admin'];
+    }
+    const basePath = '/' + (pathname.split('/')[1] || '');
+    return pathToRoleMap[basePath] || { links: [], role: 'User' };
+}
+
 export function AppSidebar() {
   const pathname = usePathname();
-  const basePath = '/' + (pathname.split('/')[1] || '');
-
-  const { links, role } = pathToRoleMap[basePath] || { links: [], role: 'User' };
+  const { links, role } = getRoleConfig(pathname);
 
   return (
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-            <Shield className="h-5 w-5 text-primary-foreground" />
-          </div>
+          <Link href="/" className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Shield className="h-5 w-5" />
+            </div>
+          </Link>
           <div className="flex flex-col">
             <h2 className="font-headline text-lg font-semibold text-sidebar-foreground">
               SentinelWatch
             </h2>
-            <p className="text-xs text-sidebar-foreground/70">{role}</p>
+            <p className="text-xs text-sidebar-foreground/70">{role} Portal</p>
           </div>
         </div>
       </SidebarHeader>

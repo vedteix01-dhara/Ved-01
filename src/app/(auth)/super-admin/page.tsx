@@ -4,16 +4,16 @@ import { StatCard } from '@/components/shared/stat-card';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { Building, Globe, Server, ShieldCheck, Users } from 'lucide-react';
+import { Building, Server, ShieldCheck, Users } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts';
 
 const chartData = [
-  { month: 'January', users: 186 },
-  { month: 'February', users: 305 },
-  { month: 'March', users: 237 },
-  { month: 'April', users: 73 },
-  { month: 'May', users: 209 },
-  { month: 'June', users: 214 },
+  { month: 'January', users: 1860 },
+  { month: 'February', users: 3050 },
+  { month: 'March', users: 2370 },
+  { month: 'April', users: 1973 },
+  { month: 'May', users: 2809 },
+  { month: 'June', users: 3214 },
 ];
 
 const chartConfig = {
@@ -28,7 +28,7 @@ export default function SuperAdminDashboard() {
     <div className="space-y-6">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <StatCard title="Total Companies" value="23" icon={Building} description="+2 this month" />
-        <StatCard title="Total Users" value="15,482" icon={Users} />
+        <StatCard title="Total Users" value="15,482" icon={Users} description="+1.2k this month" />
         <StatCard title="Global Admins" value="5" icon={ShieldCheck} />
         <StatCard title="System Health" value="Healthy" icon={Server} description={<Badge className="bg-accent text-accent-foreground">99.9% Uptime</Badge>} />
       </div>
@@ -49,7 +49,7 @@ export default function SuperAdminDashboard() {
                 tickFormatter={(value) => value.slice(0, 3)}
               />
               <ChartTooltip cursor={false} content={<ChartTooltipContent indicator="dot" />} />
-              <Area dataKey="users" type="natural" fill="var(--color-users)" fillOpacity={0.4} stroke="var(--color-users)" />
+              <Area dataKey="users" type="natural" fill="var(--color-primary)" fillOpacity={0.4} stroke="var(--color-primary)" />
             </AreaChart>
           </ChartContainer>
         </CardContent>

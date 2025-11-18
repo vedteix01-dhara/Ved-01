@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { placeholderImages } from '@/lib/placeholder-images';
 import {
   Activity,
   AlertTriangle,
@@ -17,13 +16,14 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { placeholderImages } from '@/lib/placeholder-images';
 
 const employees = [
-  { name: 'Alice Johnson', status: 'Active', avatar: '1' },
-  { name: 'Bob Williams', status: 'Inactive', avatar: '2' },
-  { name: 'Charlie Brown', status: 'Active', avatar: '3' },
-  { name: 'Diana Miller', status: 'Active', avatar: '4' },
-  { name: 'Ethan Davis', status: 'Inactive', avatar: '5' },
+  { name: 'Alice Johnson', status: 'Active', avatar: '1', role: 'Designer' },
+  { name: 'Bob Williams', status: 'Inactive', avatar: '2', role: 'Developer' },
+  { name: 'Charlie Brown', status: 'Active', avatar: '3', role: 'Project Manager' },
+  { name: 'Diana Miller', status: 'Active', avatar: '4', role: 'QA Tester' },
+  { name: 'Ethan Davis', status: 'Inactive', avatar: '5', role: 'Developer' },
 ];
 
 const alerts = [
@@ -42,7 +42,7 @@ export default function BossDashboard() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 space-y-6">
+        <div className="space-y-6 lg:col-span-2">
             <Card>
                 <CardHeader>
                     <CardTitle>Snapshot Gallery</CardTitle>
@@ -58,7 +58,7 @@ export default function BossDashboard() {
                                         alt={img.description}
                                         width={250}
                                         height={150}
-                                        className="rounded-lg object-cover aspect-video"
+                                        className="aspect-video rounded-lg object-cover"
                                         data-ai-hint={img.imageHint}
                                     />
                                     <div className="pt-2 text-sm">
@@ -106,6 +106,7 @@ export default function BossDashboard() {
                   </Avatar>
                   <div className="ml-4 space-y-1">
                     <p className="text-sm font-medium leading-none">{emp.name}</p>
+                     <p className="text-xs text-muted-foreground">{emp.role}</p>
                   </div>
                   <div className="ml-auto font-medium">
                     <Badge variant={emp.status === 'Active' ? 'default' : 'outline'} className={emp.status === 'Active' ? 'bg-accent text-accent-foreground' : ''}>

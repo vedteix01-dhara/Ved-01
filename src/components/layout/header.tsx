@@ -20,11 +20,17 @@ function getTitleForPath(path: string): string {
   if (pathToTitleMap[path]) {
     return pathToTitleMap[path];
   }
+  
+  if (path.startsWith('/admin/')) {
+    return 'Admin';
+  }
+
   // Then, check for base paths
   const basePath = '/' + path.split('/')[1];
   if (pathToTitleMap[basePath]) {
     return pathToTitleMap[basePath];
   }
+
   // Fallback title
   return 'Dashboard';
 }
@@ -34,11 +40,11 @@ export function Header() {
   const title = getTitleForPath(pathname);
 
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 backdrop-blur-sm px-4 md:px-6">
+    <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6">
       <div className="md:hidden">
         <SidebarTrigger />
       </div>
-      <h1 className="font-headline text-xl md:text-2xl font-semibold">{title}</h1>
+      <h1 className="font-headline text-xl font-semibold md:text-2xl">{title}</h1>
       <div className="ml-auto flex items-center gap-4">
         <form className="relative ml-auto flex-1 sm:flex-initial">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
