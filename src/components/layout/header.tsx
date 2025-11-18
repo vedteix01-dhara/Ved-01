@@ -1,17 +1,24 @@
 'use client';
 import { usePathname } from 'next/navigation';
-import { Bell, Search } from 'lucide-react';
+import { Bell, Search, MoreVertical } from 'lucide-react';
 
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { UserNav } from './user-nav';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 const pathToTitleMap: Record<string, string> = {
   '/employee': 'Employee Dashboard',
   '/boss': 'Boss Dashboard',
   '/admin': 'Admin Dashboard',
   '/admin/policies': 'Policy Settings',
+  '/admin/users': 'User Management',
   '/super-admin': 'Super Admin Dashboard',
 };
 
@@ -22,7 +29,8 @@ function getTitleForPath(path: string): string {
   }
   
   if (path.startsWith('/admin/')) {
-    return 'Admin';
+    const section = path.split('/')[2];
+    return `Admin | ${section.charAt(0).toUpperCase() + section.slice(1)}`;
   }
 
   // Then, check for base paths
