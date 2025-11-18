@@ -4,31 +4,51 @@
       "id": "1",
       "description": "Alice Johnson",
       "imageUrl": "https://images.unsplash.com/photo-1572460267355-bacc597762a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXNrdG9wJTIwc2NyZWVuc2hvdHxlbnwwfHx8fDE3NjMzOTg1MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "desktop screenshot"
+      "imageHint": "desktop screenshot",
+      "employee": "Alice Johnson",
+      "timestamp": "2024-07-29T10:15:30Z",
+      "activityLevel": 85,
+      "appName": "Visual Studio Code"
     },
     {
       "id": "2",
       "description": "Charlie Brown",
       "imageUrl": "https://images.unsplash.com/photo-1590130382404-36dcbb666a3d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2RlJTIwZWRpdG9yfGVufDB8fHx8MTc2MzI5Njg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "code editor"
+      "imageHint": "code editor",
+      "employee": "Charlie Brown",
+      "timestamp": "2024-07-29T10:18:45Z",
+      "activityLevel": 92,
+      "appName": "Figma"
     },
     {
       "id": "3",
       "description": "Diana Miller",
       "imageUrl": "https://images.unsplash.com/photo-1762427354397-854a52e0ded7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzcHJlYWRzaGVldCUyMGRhdGF8ZW58MHx8fHwxNzYzMzUwNDcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "spreadsheet data"
+      "imageHint": "spreadsheet data",
+      "employee": "Diana Miller",
+      "timestamp": "2024-07-29T10:22:10Z",
+      "activityLevel": 78,
+      "appName": "Google Chrome"
     },
     {
       "id": "4",
       "description": "Frank Wright",
       "imageUrl": "https://images.unsplash.com/photo-1581093202218-980a6769202b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXNpZ24lMjBzb2Z0d2FyZXxlbnwwfHx8fDE3NjMzOTg1MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "design software"
+      "imageHint": "design software",
+      "employee": "Frank Wright",
+      "timestamp": "2024-07-29T10:25:55Z",
+      "activityLevel": 65,
+      "appName": "Slack"
     },
     {
       "id": "5",
       "description": "Grace Hall",
       "imageUrl": "https://images.unsplash.com/photo-1622952736534-4ca61f7992fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwcmVzZW50YXRpb24lMjBzbGlkZXxlbnwwfHx8fDE3NjMzNjc0NjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "presentation slide"
+      "imageHint": "presentation slide",
+      "employee": "Grace Hall",
+      "timestamp": "2024-07-29T10:28:30Z",
+      "activityLevel": 95,
+      "appName": "Microsoft PowerPoint"
     }
   ]
 }

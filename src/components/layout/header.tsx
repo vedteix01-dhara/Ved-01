@@ -33,6 +33,10 @@ function getTitleForPath(path: string): string {
     const section = path.split('/')[2];
     return `Admin | ${section.charAt(0).toUpperCase() + section.slice(1)}`;
   }
+  
+  if (path.startsWith('/boss/screenshots/')) {
+    return 'Screenshot Details';
+  }
 
   // Then, check for base paths
   const basePath = '/' + path.split('/')[1];

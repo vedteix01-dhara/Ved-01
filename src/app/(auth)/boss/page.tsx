@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   Activity,
   AlertTriangle,
@@ -46,26 +49,28 @@ export default function BossDashboard() {
             <Card>
                 <CardHeader>
                     <CardTitle>Snapshot Gallery</CardTitle>
-                    <CardDescription>Latest screenshots from active team members.</CardDescription>
+                    <CardDescription>Latest screenshots from active team members. Click to view details.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <ScrollArea>
                         <div className="flex space-x-4 pb-4">
                             {placeholderImages.slice(0, 5).map((img) => (
-                                <div key={img.id} className="w-[250px] shrink-0">
-                                    <Image
-                                        src={img.imageUrl}
-                                        alt={img.description}
-                                        width={250}
-                                        height={150}
-                                        className="aspect-video rounded-lg object-cover"
-                                        data-ai-hint={img.imageHint}
-                                    />
+                                <Link key={img.id} href={`/boss/screenshots/${img.id}`} className="block w-[250px] shrink-0 group">
+                                    <div className="overflow-hidden rounded-lg">
+                                        <Image
+                                            src={img.imageUrl}
+                                            alt={img.description}
+                                            width={250}
+                                            height={150}
+                                            className="aspect-video object-cover transition-transform duration-300 group-hover:scale-105"
+                                            data-ai-hint={img.imageHint}
+                                        />
+                                    </div>
                                     <div className="pt-2 text-sm">
                                         <div className="font-semibold">{img.description}</div>
                                         <div className="text-xs text-muted-foreground">{new Date().toLocaleTimeString()}</div>
                                     </div>
-                                </div>
+                                </Link>
                             ))}
                         </div>
                         <ScrollBar orientation="horizontal" />

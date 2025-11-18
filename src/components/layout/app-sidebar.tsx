@@ -37,6 +37,7 @@ const employeeLinks = [
 const bossLinks = [
   { href: '/boss', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/boss/activity-timeline', icon: GanttChartSquare, label: 'Activity Timeline' },
+  { href: '#', icon: Video, label: 'Screenshots' },
   { href: '#', icon: Users, label: 'Team List' },
 ];
 
@@ -79,6 +80,11 @@ export function AppSidebar() {
   const pathname = usePathname();
   const { links, role } = getRoleConfig(pathname);
 
+  const isActive = (href: string) => {
+    if (href === '/boss') return pathname === href;
+    return pathname.startsWith(href);
+  };
+
   return (
     <Sidebar>
       <SidebarHeader>
@@ -102,7 +108,7 @@ export function AppSidebar() {
             <SidebarMenuItem key={link.label}>
               <Link href={link.href}>
                 <SidebarMenuButton
-                  isActive={pathname === link.href}
+                  isActive={isActive(link.href)}
                   tooltip={link.label}
                 >
                   <link.icon />
