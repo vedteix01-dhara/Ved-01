@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
   email: z.string().email({
@@ -28,6 +29,7 @@ const formSchema = z.object({
 
 export function LoginForm() {
   const { toast } = useToast();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -45,11 +47,24 @@ export function LoginForm() {
       description: `Email: ${values.email}`,
     });
     console.log(values);
+
+    // Mock role-based redirection
+    if (values.email.includes('employee')) {
+        router.push('/employee');
+    } else if (values.email.includes('boss')) {
+        router.push('/boss');
+    } else if (values.email.includes('admin')) {
+        router.push('/admin');
+    } else if (values.email.includes('super')) {
+        router.push('/super-admin');
+    } else {
+        router.push('/employee');
+    }
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField
           control={form.control}
           name="email"
@@ -87,10 +102,10 @@ export function LoginForm() {
         <Button type="submit" className="w-full">
           Sign In
         </Button>
-        <div className="text-center text-sm text-muted-foreground">
+        <div className="mt-4 text-center text-sm">
           Don&apos;t have an account?{' '}
           <Link
-            href="#"
+            href="/signup"
             className="font-medium text-primary hover:underline"
           >
             Sign up

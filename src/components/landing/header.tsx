@@ -13,7 +13,7 @@ const navLinks = [
 
 export function LandingHeader() {
   const pathname = usePathname();
-  const isAuthPage = ['/employee', '/boss', '/admin', '/super-admin'].some(p => pathname.startsWith(p))
+  const isAuthPage = ['/login', '/signup', '/employee', '/boss', '/admin', '/super-admin'].some(p => pathname.startsWith(p))
 
   if (isAuthPage) return null;
 
@@ -37,10 +37,12 @@ export function LandingHeader() {
           </nav>
 
           <div className="hidden items-center gap-2 md:flex">
-            <Link href="/employee">
+            <Link href="/login">
                 <Button variant="ghost">Login</Button>
             </Link>
-            <Button>Get Free Trial</Button>
+            <Link href="/signup">
+                <Button>Get Free Trial</Button>
+            </Link>
           </div>
         </div>
       </div>
