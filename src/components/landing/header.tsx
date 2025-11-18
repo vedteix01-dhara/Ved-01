@@ -41,7 +41,7 @@ export function LandingHeader() {
                 <Button variant="ghost">Login</Button>
             </Link>
             <Link href="/signup">
-                <Button>Get Free Trial</Button>
+                <Button>Sign Up</Button>
             </Link>
           </div>
         </div>

@@ -70,14 +70,8 @@ export default function LandingPage() {
               SentinelWatch provides the tools you need to ensure team focus, security, and peak performance.
             </p>
             <div className="mt-8 flex justify-center gap-4">
-                <Link href="/login">
-                    <Button size="lg" className="font-semibold">
-                        View Demo
-                        <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
-                </Link>
                 <Link href="/signup">
-                    <Button size="lg" variant="outline" className="font-semibold">
+                    <Button size="lg" className="font-semibold">
                         Sign Up
                     </Button>
                 </Link>
