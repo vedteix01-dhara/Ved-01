@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import {
   Bell,
   Briefcase,
@@ -24,8 +25,10 @@ import {
   TabsTrigger,
 } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
-const notifications = [
+
+const initialNotifications = [
   {
     id: 1,
     type: 'task',
@@ -100,21 +103,43 @@ const filterMap: Record<string, string[]> = {
 }
 
 export default function BossNotificationsPage() {
+  const [notifications, setNotifications] = useState(initialNotifications);
+  const { toast } = useToast();
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
+
+  const handleMarkAsRead = (id: number) => {
+    setNotifications(prev => 
+      prev.map(n => (n.id === id ? { ...n, read: true } : n))
+    );
+  };
+
+  const handleMarkAllAsRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+    toast({
+      title: 'Notifications Updated',
+      description: 'All notifications have been marked as read.',
+    });
+  };
+
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
           <CardTitle>Notifications</CardTitle>
           <CardDescription>
-            Review alerts, task updates, and system messages for your team.
+            Review alerts, task updates, and system messages for your team. You have {unreadCount} unread message(s).
           </CardDescription>
         </div>
-        <Button variant="outline">Mark All as Read</Button>
+        <Button variant="outline" onClick={handleMarkAllAsRead} disabled={unreadCount === 0}>
+            Mark All as Read
+        </Button>
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="all">
           <TabsList>
             <TabsTrigger value="all">All</TabsTrigger>
+            <TabsTrigger value="unread">Unread ({unreadCount})</TabsTrigger>
             <TabsTrigger value="alerts">Alerts</TabsTrigger>
             <TabsTrigger value="tasks">Tasks</TabsTrigger>
             <TabsTrigger value="system">System</TabsTrigger>
@@ -151,7 +176,7 @@ export default function BossNotificationsPage() {
                        <div className="text-xs text-muted-foreground text-right space-y-2">
                         <p>{notification.time}</p>
                         {!notification.read && (
-                             <Button variant="ghost" size="icon" className="h-6 w-6 ml-auto rounded-full">
+                             <Button variant="ghost" size="icon" className="h-6 w-6 ml-auto rounded-full" onClick={() => handleMarkAsRead(notification.id)}>
                                 <Check className="h-4 w-4" />
                             </Button>
                         )}
@@ -166,6 +191,51 @@ export default function BossNotificationsPage() {
                 </div>
             </TabsContent>
           ))}
+          <TabsContent value="unread" className="mt-6">
+                <div className="divide-y rounded-md border">
+                {notifications
+                  .filter((n) => !n.read)
+                  .map((notification) => (
+                    <div
+                      key={notification.id}
+                      className={cn(
+                        'flex items-start gap-4 p-4 transition-colors hover:bg-muted/50',
+                        !notification.read && 'bg-primary/5'
+                      )}
+                    >
+                      <div
+                        className={cn(
+                          'mt-1 flex h-10 w-10 items-center justify-center rounded-full',
+                          notificationColors[notification.type]
+                        )}
+                      >
+                        {notificationIcons[notification.type]}
+                      </div>
+                      <div className="flex-1 space-y-1">
+                        <p className="font-semibold text-sm">
+                          {notification.title}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {notification.message}
+                        </p>
+                      </div>
+                       <div className="text-xs text-muted-foreground text-right space-y-2">
+                        <p>{notification.time}</p>
+                        {!notification.read && (
+                             <Button variant="ghost" size="icon" className="h-6 w-6 ml-auto rounded-full" onClick={() => handleMarkAsRead(notification.id)}>
+                                <Check className="h-4 w-4" />
+                            </Button>
+                        )}
+                       </div>
+                    </div>
+                  ))}
+                  {unreadCount === 0 && (
+                    <div className="p-8 text-center text-muted-foreground">
+                        No unread notifications.
+                    </div>
+                  )}
+                </div>
+            </TabsContent>
         </Tabs>
       </CardContent>
     </Card>
