@@ -1,3 +1,6 @@
+
+'use client';
+
 import Link from 'next/link';
 import {
   Card,
@@ -9,11 +12,22 @@ import {
 import { LoginForm } from '@/components/auth/login-form';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Shield } from 'lucide-react';
+import { Shield, Info } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function LoginPage() {
+  const router = useRouter();
+
+  const handleDemoLogin = () => {
+    // In a real app, you might set a demo flag in a global state
+    // and then redirect. For this mock, we just redirect.
+    router.push('/employee?demo=true');
+  };
+
   return (
-    <div className="w-full max-w-md p-6">
+    <div className="w-full max-w-md p-6 space-y-6">
       <Card className="shadow-lg">
         <CardHeader className="text-center">
           <div className="mb-4 flex justify-center">
@@ -42,6 +56,29 @@ export default function LoginPage() {
               Sign in with Microsoft
             </Button>
           </div>
+        </CardContent>
+      </Card>
+
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-xl flex items-center gap-2">
+            <Info className="h-5 w-5 text-primary" />
+            Demo Login
+          </CardTitle>
+          <CardDescription>Use these credentials to explore the employee dashboard in a read-only demo mode.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="demo-email">Email</Label>
+              <Input id="demo-email" value="demo@company.com" readOnly />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="demo-password">Password</Label>
+              <Input id="demo-password" type="password" value="Demo@1234" readOnly />
+            </div>
+          <Button onClick={handleDemoLogin} className="w-full">
+            Login as Demo Employee
+          </Button>
         </CardContent>
       </Card>
     </div>
