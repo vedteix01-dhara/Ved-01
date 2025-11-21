@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -8,13 +9,29 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Upload } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
 
 export default function EmployeeProfilePage() {
+  const [isEditing, setIsEditing] = useState(false);
+  const { toast } = useToast();
+
+  const handleSave = () => {
+    // In a real app, you'd handle form submission here.
+    toast({
+      title: 'Profile Updated',
+      description: 'Your changes have been saved successfully.',
+    });
+    setIsEditing(false);
+  };
+
+
   return (
     <div className="space-y-6">
       <Card>
@@ -32,7 +49,9 @@ export default function EmployeeProfilePage() {
                 </CardDescription>
               </div>
             </div>
-            <Button>Edit Profile</Button>
+             {!isEditing && (
+              <Button onClick={() => setIsEditing(true)}>Edit Profile</Button>
+            )}
           </div>
         </CardHeader>
         <CardContent>
@@ -63,43 +82,43 @@ export default function EmployeeProfilePage() {
             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <Label>Full Name</Label>
-                    <Input readOnly defaultValue="Alex Ray" />
+                    <Input readOnly={!isEditing} defaultValue="Alex Ray" />
                 </div>
                 <div className="space-y-2">
                     <Label>Date of Birth</Label>
-                    <Input readOnly defaultValue="1995-08-22" />
+                    <Input readOnly={!isEditing} defaultValue="1995-08-22" />
                 </div>
                 <div className="space-y-2">
                     <Label>Gender</Label>
-                    <Input readOnly defaultValue="Male" />
+                    <Input readOnly={!isEditing} defaultValue="Male" />
                 </div>
                  <div className="space-y-2">
                     <Label>Blood Group</Label>
-                    <Input readOnly defaultValue="B+" />
+                    <Input readOnly={!isEditing} defaultValue="B+" />
                 </div>
                  <div className="space-y-2">
                     <Label>Mobile Number</Label>
-                    <Input readOnly defaultValue="+1 234 567 8900" />
+                    <Input readOnly={!isEditing} defaultValue="+1 234 567 8900" />
                 </div>
                  <div className="space-y-2">
                     <Label>Alternate Mobile Number</Label>
-                    <Input readOnly defaultValue="+1 234 567 8901" />
+                    <Input readOnly={!isEditing} defaultValue="+1 234 567 8901" />
                 </div>
                  <div className="space-y-2 md:col-span-2">
                     <Label>Permanent Address</Label>
-                    <Input readOnly defaultValue="123 Main St, Anytown, USA 12345" />
+                    <Input readOnly={!isEditing} defaultValue="123 Main St, Anytown, USA 12345" />
                 </div>
                  <div className="space-y-2 md:col-span-2">
                     <Label>Current Address</Label>
-                    <Input readOnly defaultValue="456 Oak Ave, Anytown, USA 12345" />
+                    <Input readOnly={!isEditing} defaultValue="456 Oak Ave, Anytown, USA 12345" />
                 </div>
                  <div className="space-y-2">
                     <Label>Emergency Contact Name</Label>
-                    <Input readOnly defaultValue="Jane Doe" />
+                    <Input readOnly={!isEditing} defaultValue="Jane Doe" />
                 </div>
                  <div className="space-y-2">
                     <Label>Emergency Contact Number</Label>
-                    <Input readOnly defaultValue="+1 987 654 3210" />
+                    <Input readOnly={!isEditing} defaultValue="+1 987 654 3210" />
                 </div>
             </CardContent>
           </Card>
@@ -111,27 +130,27 @@ export default function EmployeeProfilePage() {
             <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                     <Label>Bank Account Holder Name</Label>
-                    <Input readOnly defaultValue="Alex Ray" />
+                    <Input readOnly={!isEditing} defaultValue="Alex Ray" />
                 </div>
                  <div className="space-y-2">
                     <Label>Bank Account Number</Label>
-                    <Input readOnly defaultValue="**** **** 1234" />
+                    <Input readOnly={!isEditing} defaultValue="**** **** 1234" />
                 </div>
                  <div className="space-y-2">
                     <Label>IFSC Code</Label>
-                    <Input readOnly defaultValue="BANK0001234" />
+                    <Input readOnly={!isEditing} defaultValue="BANK0001234" />
                 </div>
                 <div className="space-y-2">
                     <Label>Bank Name</Label>
-                    <Input readOnly defaultValue="Global Trust Bank" />
+                    <Input readOnly={!isEditing} defaultValue="Global Trust Bank" />
                 </div>
                  <div className="space-y-2">
                     <Label>PAN Number</Label>
-                    <Input readOnly defaultValue="ABCDE****K" />
+                    <Input readOnly={!isEditing} defaultValue="ABCDE****K" />
                 </div>
                 <div className="space-y-2">
                     <Label>Aadhaar Number</Label>
-                    <Input readOnly defaultValue="**** **** 8765" />
+                    <Input readOnly={!isEditing} defaultValue="**** **** 8765" />
                 </div>
             </CardContent>
           </Card>
@@ -144,20 +163,20 @@ export default function EmployeeProfilePage() {
             <CardContent className="space-y-4">
                 <div className="space-y-2">
                     <Label>Skills & Expertise</Label>
-                    <Input readOnly defaultValue="React, Next.js, TypeScript, TailwindCSS" />
+                    <Input readOnly={!isEditing} defaultValue="React, Next.js, TypeScript, TailwindCSS" />
                 </div>
                 <div className="space-y-2">
                     <Label>LinkedIn Profile</Label>
-                    <Input readOnly defaultValue="https://linkedin.com/in/alexray" />
+                    <Input readOnly={!isEditing} defaultValue="https://linkedin.com/in/alexray" />
                 </div>
                 <div className="space-y-2">
                     <Label>GitHub Profile</Label>
-                    <Input readOnly defaultValue="https://github.com/alexray" />
+                    <Input readOnly={!isEditing} defaultValue="https://github.com/alexray" />
                 </div>
                  <Separator />
                  <div className="space-y-2">
                     <Label>Resume</Label>
-                    <Button variant="outline" className="w-full justify-start text-muted-foreground">
+                    <Button variant="outline" className="w-full justify-start text-muted-foreground" disabled={!isEditing}>
                         <Upload className="mr-2 h-4 w-4" />
                         <span>alex-ray-resume.pdf</span>
                     </Button>
@@ -166,6 +185,14 @@ export default function EmployeeProfilePage() {
           </Card>
         </div>
       </div>
+       {isEditing && (
+        <Card>
+          <CardFooter className="justify-end gap-2 pt-6">
+            <Button variant="outline" onClick={() => setIsEditing(false)}>Cancel</Button>
+            <Button onClick={handleSave}>Save Changes</Button>
+          </CardFooter>
+        </Card>
+      )}
     </div>
   );
 }
