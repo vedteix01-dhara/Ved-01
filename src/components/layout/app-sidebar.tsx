@@ -11,6 +11,7 @@ import {
   GanttChartSquare,
   Globe,
   LayoutDashboard,
+  LogOut,
   Shield,
   ShieldCheck,
   User,
@@ -25,6 +26,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { ThemeToggle } from '../shared/theme-toggle';
 
@@ -131,6 +133,17 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter>
         <ThemeToggle />
+        <SidebarSeparator />
+         <SidebarMenu>
+          <SidebarMenuItem>
+            <Link href="/">
+              <SidebarMenuButton tooltip="Logout">
+                <LogOut />
+                <span>Logout</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   );
