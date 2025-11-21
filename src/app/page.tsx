@@ -5,49 +5,49 @@ import { FeatureCard } from '@/components/landing/feature-card';
 import { LandingHeader } from '@/components/landing/header';
 import { LandingFooter } from '@/components/landing/footer';
 import {
-    Activity,
-    Users,
-    ShieldCheck,
+    Signal,
+    Camera,
+    AppWindow,
+    Clock,
     GanttChartSquare,
-    Video,
-    BarChart,
+    TrendingUp,
 } from 'lucide-react';
 
 const features = [
   {
-    icon: <Activity className="h-8 w-8" />,
-    title: 'Activity Monitoring',
-    description: 'Track keyboard and mouse activity to ensure productivity during work hours.',
+    icon: <Signal className="h-8 w-8" />,
+    title: 'Real-time Status Tracking',
+    description: 'Monitor employee status in real-time to see who is active, idle, or offline.',
     color: 'bg-blue-100 text-blue-700',
   },
   {
-    icon: <Users className="h-8 w-8" />,
-    title: 'Team Management',
-    description: 'Get a real-time overview of your team\'s status and productivity at a glance.',
+    icon: <Camera className="h-8 w-8" />,
+    title: 'Automatic Screenshots',
+    description: 'Capture screenshots at set intervals to ensure compliance and productivity.',
     color: 'bg-green-100 text-green-700',
   },
   {
-    icon: <ShieldCheck className="h-8 w-8" />,
-    title: 'Policy Enforcement',
-    description: 'Set custom inactivity thresholds and data retention policies for your organization.',
+    icon: <AppWindow className="h-8 w-8" />,
+    title: 'App & Website Usage',
+    description: 'Track application and website usage to categorize productive and unproductive time.',
     color: 'bg-purple-100 text-purple-700',
   },
   {
-    icon: <GanttChartSquare className="h-8 w-8" />,
-    title: 'Visual Timelines',
-    description: 'Review employee activity through screenshots and event timelines.',
+    icon: <Clock className="h-8 w-8" />,
+    title: 'Idle Time Detection',
+    description: 'Get alerts when employees are inactive for longer than the configured threshold.',
     color: 'bg-rose-100 text-rose-700',
   },
   {
-    icon: <Video className="h-8 w-8" />,
-    title: 'Screenshot Analysis',
-    description: 'Discreetly capture and review screenshots to ensure compliance and focus.',
+    icon: <GanttChartSquare className="h-8 w-8" />,
+    title: 'Activity Timeline View',
+    description: 'Visualize an entire workday with a detailed timeline of events and screenshots.',
     color: 'bg-amber-100 text-amber-700',
   },
   {
-    icon: <BarChart className="h-8 w-8" />,
-    title: 'Productivity Insights',
-    description: 'Leverage AI-driven analytics to optimize workflows and employee well-being.',
+    icon: <TrendingUp className="h-8 w-8" />,
+    title: 'Productivity Trends',
+    description: 'Analyze productivity trends to optimize workflows and employee well-being.',
     color: 'bg-indigo-100 text-indigo-700',
   },
 ];
@@ -84,10 +84,10 @@ export default function LandingPage() {
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-headline text-3xl font-bold text-gray-900 md:text-4xl">
-                A Powerful Suite of Monitoring Tools
+                Powerful Employee Activity Monitoring
               </h2>
                <p className="mt-4 text-lg text-gray-600">
-                From activity tracking to AI-powered insights, SentinelWatch helps you build a more productive and secure workplace.
+                From real-time tracking to AI-powered insights, SentinelWatch helps you build a more productive and secure workplace.
               </p>
             </div>
             <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -100,6 +100,13 @@ export default function LandingPage() {
                   color={feature.color}
                 />
               ))}
+            </div>
+            <div className="mt-16 text-center">
+                <Button asChild size="lg">
+                    <Link href="/boss/activity-monitoring">
+                        View Detailed Report <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                </Button>
             </div>
           </div>
         </section>

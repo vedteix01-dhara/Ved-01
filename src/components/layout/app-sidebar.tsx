@@ -37,6 +37,7 @@ const employeeLinks = [
 const bossLinks = [
   { href: '/boss', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/boss/activity-timeline', icon: GanttChartSquare, label: 'Activity Timeline' },
+  { href: '/boss/activity-monitoring', icon: Activity, label: 'Activity Monitoring' },
   { href: '#', icon: Video, label: 'Screenshots' },
   { href: '#', icon: Users, label: 'Team List' },
 ];
@@ -81,8 +82,11 @@ export function AppSidebar() {
   const { links, role } = getRoleConfig(pathname);
 
   const isActive = (href: string) => {
-    if (href === '/boss') return pathname === href;
-    return pathname.startsWith(href);
+    // Exact match for dashboards, startsWith for sub-pages
+    if (href.endsWith('dashboard') || href === '/boss' || href === '/employee' || href === '/admin' || href === '/super-admin') {
+      return pathname === href;
+    }
+    return pathname.startsWith(href) && href !== '/';
   };
 
   return (

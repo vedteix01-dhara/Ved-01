@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   UserCheck,
   Users,
+  ArrowRight
 } from 'lucide-react';
 import { StatCard } from '@/components/shared/stat-card';
 import {
@@ -15,11 +16,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { Button } from '@/components/ui/button';
 
 const employees = [
   { name: 'Alice Johnson', status: 'Active', avatar: '1', role: 'Designer' },
@@ -76,6 +79,13 @@ export default function BossDashboard() {
                         <ScrollBar orientation="horizontal" />
                     </ScrollArea>
                 </CardContent>
+                <CardFooter className="border-t">
+                    <Button variant="outline" asChild>
+                        <Link href="/boss/activity-monitoring">
+                            View Detailed Report <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
+                </CardFooter>
             </Card>
         </div>
 
