@@ -1,4 +1,3 @@
-
 'use client';
 import { usePathname } from 'next/navigation';
 import { Bell, Search } from 'lucide-react';
@@ -22,6 +21,7 @@ const pathToTitleMap: Record<string, string> = {
   '/boss/live-view': 'Live Screen Preview',
   '/boss/team-list': 'Team List',
   '/boss/employees': 'Employee Profile',
+  '/boss/tasks': 'Task Management',
   '/admin': 'Admin Dashboard',
   '/admin/policies': 'Policy Settings',
   '/admin/users': 'User Management',

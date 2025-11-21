@@ -18,6 +18,7 @@ import {
   User,
   Users,
   Video,
+  ClipboardCheck,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -36,8 +37,6 @@ const employeeLinks = [
   { href: '/employee/screenshots', icon: Video, label: 'Screenshots' },
   { href: '/employee/timeline', icon: GanttChartSquare, label: 'Visual Timeline' },
   { href: '/employee/my-team', icon: Users, label: 'My Team' },
-  { href: '/employee/profile', icon: User, label: 'Profile' },
-  { href: '/employee/settings', icon: Cog, label: 'Settings' },
 ];
 
 const bossLinks = [
@@ -46,6 +45,7 @@ const bossLinks = [
   { href: '/boss/activity-monitoring', icon: Activity, label: 'Activity Monitoring' },
   { href: '/boss/live-view', icon: ScreenShare, label: 'Live View' },
   { href: '/boss/team-list', icon: Users, label: 'Team List' },
+  { href: '/boss/tasks', icon: ClipboardCheck, label: 'Task Management' },
 ];
 
 const adminLinks = [
@@ -65,8 +65,13 @@ const superAdminLinks = [
   { href: '#', icon: Cog, label: 'Global Settings' },
 ];
 
-const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string }> = {
-  '/employee': { links: employeeLinks, role: 'Employee' },
+const sharedLinks = [
+    { href: '/employee/profile', icon: User, label: 'Profile' },
+    { href: '/employee/settings', icon: Cog, label: 'Settings' },
+]
+
+const pathToRoleMap: Record<string, { links: (typeof employeeLinks | typeof sharedLinks), role: string }> = {
+  '/employee': { links: [...employeeLinks, ...sharedLinks], role: 'Employee' },
   '/boss': { links: bossLinks, role: 'Boss' },
   '/admin': { links: adminLinks, role: 'Admin' },
   '/super-admin': { links: superAdminLinks, role: 'Super Admin' },
@@ -92,7 +97,7 @@ export function AppSidebar() {
 
   const isActive = (href: string) => {
     // Exact match for dashboards, startsWith for sub-pages
-    if (href.endsWith('dashboard') || href === '/boss' || href === '/employee' || href === '/admin' || href === '/super-admin') {
+    if (href === '/boss' || href === '/employee' || href === '/admin' || href === '/super-admin') {
       return pathname === href;
     }
     return pathname.startsWith(href) && href !== '/';
