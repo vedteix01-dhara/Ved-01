@@ -20,6 +20,7 @@ import {
   Video,
   ClipboardCheck,
   Bell,
+  BarChartHorizontal,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -49,6 +50,7 @@ const bossLinks = [
   { href: '/boss/live-view', icon: ScreenShare, label: 'Live View' },
   { href: '/boss/team-list', icon: Users, label: 'Team List' },
   { href: '/boss/tasks', icon: ClipboardCheck, label: 'Task Management' },
+  { href: '/boss/reports', icon: BarChartHorizontal, label: 'Reports' },
   { href: '/boss/notifications', icon: Bell, label: 'Notifications' },
 ];
 

@@ -22,6 +22,7 @@ const pathToTitleMap: Record<string, string> = {
   '/boss/team-list': 'Team List',
   '/boss/employees': 'Employee Profile',
   '/boss/tasks': 'Task Management',
+  '/boss/reports': 'Reports & Analytics',
   '/boss/notifications': 'Notifications',
   '/admin': 'Admin Dashboard',
   '/admin/policies': 'Policy Settings',
