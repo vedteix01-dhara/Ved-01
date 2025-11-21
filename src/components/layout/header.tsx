@@ -8,6 +8,7 @@ import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { NotificationPanel } from './notification-panel';
+import { UserNav } from './user-nav';
 
 const pathToTitleMap: Record<string, string> = {
   '/employee': 'Employee Dashboard',
@@ -20,6 +21,7 @@ const pathToTitleMap: Record<string, string> = {
   '/boss/activity-timeline': 'Activity Timeline',
   '/boss/activity-monitoring': 'Activity Monitoring',
   '/boss/team-list': 'Team List',
+  '/boss/employees': 'Employee Profile',
   '/admin': 'Admin Dashboard',
   '/admin/policies': 'Policy Settings',
   '/admin/users': 'User Management',
@@ -45,6 +47,10 @@ function getTitleForPath(path: string): string {
   
   if (path.startsWith('/boss/screenshots/')) {
     return 'Screenshot Details';
+  }
+
+  if (path.startsWith('/boss/employees/')) {
+    return 'Employee Profile';
   }
 
   if (path.startsWith('/employee/my-team/')) {
@@ -95,6 +101,7 @@ export function Header() {
             <NotificationPanel />
           </SheetContent>
         </Sheet>
+        <UserNav />
       </div>
     </header>
   );
