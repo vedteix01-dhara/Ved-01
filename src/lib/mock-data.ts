@@ -1,3 +1,4 @@
+
 export const teams = [
   {
     id: 'team-design',
@@ -115,3 +116,14 @@ export const taskDetails = {
         ]
     }
 }
+
+export const liveViewEmployees = [
+  { id: '1', name: 'Alice Johnson', role: 'Designer', status: 'Active', avatar: '1', screenUrl: 'https://picsum.photos/seed/lv1/600/338' },
+  { id: '2', name: 'Bob Williams', role: 'Developer', status: 'Active', avatar: '2', screenUrl: 'https://picsum.photos/seed/lv2/600/338' },
+  { id: '3', name: 'Charlie Brown', role: 'Manager', status: 'Idle', avatar: '3', screenUrl: 'https://picsum.photos/seed/lv3/600/338' },
+  { id: '4', name: 'Diana Miller', role: 'QA Tester', status: 'Offline', avatar: '4', screenUrl: 'https://picsum.photos/seed/lv4/600/338' },
+  { id: '5', name: 'Ethan Davis', role: 'Developer', status: 'Active', avatar: '5', screenUrl: 'https://picsum.photos/seed/lv5/600/338' },
+  { id: '6', name: 'Fiona Green', role: 'DevOps', status: 'Idle', avatar: '6', screenUrl: 'https://picsum.photos/seed/lv6/600/338' },
+  { id: '7', name: 'George White', role: 'Designer', status: 'Active', avatar: '7', screenUrl: 'https://picsum.photos/seed/lv7/600/338' },
+  { id: '8', name: 'Hannah Black', role: 'Developer', status: 'Offline', avatar: '8', screenUrl: 'https://picsum.photos/seed/lv8/600/338' },
+];

@@ -12,6 +12,7 @@ import {
   Globe,
   LayoutDashboard,
   LogOut,
+  ScreenShare,
   Shield,
   ShieldCheck,
   User,
@@ -43,6 +44,7 @@ const bossLinks = [
   { href: '/boss', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/boss/activity-timeline', icon: GanttChartSquare, label: 'Activity Timeline' },
   { href: '/boss/activity-monitoring', icon: Activity, label: 'Activity Monitoring' },
+  { href: '/boss/live-view', icon: ScreenShare, label: 'Live View' },
   { href: '/boss/team-list', icon: Users, label: 'Team List' },
 ];
 
