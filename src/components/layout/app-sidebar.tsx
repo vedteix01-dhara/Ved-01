@@ -37,6 +37,8 @@ const employeeLinks = [
   { href: '/employee/screenshots', icon: Video, label: 'Screenshots' },
   { href: '/employee/timeline', icon: GanttChartSquare, label: 'Visual Timeline' },
   { href: '/employee/my-team', icon: Users, label: 'My Team' },
+  { href: '/employee/profile', icon: User, label: 'Profile' },
+  { href: '/employee/settings', icon: Cog, label: 'Settings' },
 ];
 
 const bossLinks = [
@@ -65,13 +67,8 @@ const superAdminLinks = [
   { href: '#', icon: Cog, label: 'Global Settings' },
 ];
 
-const sharedLinks = [
-    { href: '/employee/profile', icon: User, label: 'Profile' },
-    { href: '/employee/settings', icon: Cog, label: 'Settings' },
-]
-
-const pathToRoleMap: Record<string, { links: (typeof employeeLinks | typeof sharedLinks), role: string }> = {
-  '/employee': { links: [...employeeLinks, ...sharedLinks], role: 'Employee' },
+const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string }> = {
+  '/employee': { links: employeeLinks, role: 'Employee' },
   '/boss': { links: bossLinks, role: 'Boss' },
   '/admin': { links: adminLinks, role: 'Admin' },
   '/super-admin': { links: superAdminLinks, role: 'Super Admin' },
@@ -142,7 +139,7 @@ export function AppSidebar() {
         <SidebarSeparator />
          <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/">
+            <Link href="/login">
               <SidebarMenuButton tooltip="Logout">
                 <LogOut />
                 <span>Logout</span>
