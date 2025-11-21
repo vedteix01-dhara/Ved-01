@@ -2,8 +2,8 @@
   "placeholderImages": [
     {
       "id": "1",
-      "description": "Alice Johnson",
-      "imageUrl": "https://images.unsplash.com/photo-1572460267355-bacc597762a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXNrdG9wJTIwc2NyZWVuc2hvdHxlbnwwfHx8fDE3NjMzOTg1MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Alice Johnson's Desktop",
+      "imageUrl": "https://images.unsplash.com/photo-1728556564688-39e3d50bd60a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkZXNrdG9wJTIwc2NyZWVuc2hvdHxlbnwwfHx8fDE3NjM2NTk1MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "desktop screenshot",
       "employee": "Alice Johnson",
       "timestamp": "2024-07-29T10:15:30Z",
@@ -12,8 +12,8 @@
     },
     {
       "id": "2",
-      "description": "Charlie Brown",
-      "imageUrl": "https://images.unsplash.com/photo-1590130382404-36dcbb666a3d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb2RlJTIwZWRpdG9yfGVufDB8fHx8MTc2MzI5Njg0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Charlie Brown's Editor",
+      "imageUrl": "https://images.unsplash.com/photo-1625535069654-cfeb8f829088?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb2RlJTIwZWRpdG9yfGVufDB8fHx8MTc2Mzc0MjYyM3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "code editor",
       "employee": "Charlie Brown",
       "timestamp": "2024-07-29T10:18:45Z",
@@ -22,8 +22,8 @@
     },
     {
       "id": "3",
-      "description": "Diana Miller",
-      "imageUrl": "https://images.unsplash.com/photo-1762427354397-854a52e0ded7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzcHJlYWRzaGVldCUyMGRhdGF8ZW58MHx8fHwxNzYzMzUwNDcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Diana Miller's Spreadsheet",
+      "imageUrl": "https://images.unsplash.com/photo-1762558978967-709b17a00415?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzcHJlYWRzaGVldCUyMGRhdGF8ZW58MHx8fHwxNzYzNzQwMDgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "spreadsheet data",
       "employee": "Diana Miller",
       "timestamp": "2024-07-29T10:22:10Z",
@@ -32,8 +32,8 @@
     },
     {
       "id": "4",
-      "description": "Frank Wright",
-      "imageUrl": "https://images.unsplash.com/photo-1581093202218-980a6769202b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkZXNpZ24lMjBzb2Z0d2FyZXxlbnwwfHx8fDE3NjMzOTg1MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Frank Wright's Design Tool",
+      "imageUrl": "https://images.unsplash.com/photo-1740174459709-ecb607094a4c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkZXNpZ24lMjBzb2Z0d2FyZXxlbnwwfHx8fDE3NjM3NDk3NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "design software",
       "employee": "Frank Wright",
       "timestamp": "2024-07-29T10:25:55Z",
@@ -42,13 +42,23 @@
     },
     {
       "id": "5",
-      "description": "Grace Hall",
-      "imageUrl": "https://images.unsplash.com/photo-1622952736534-4ca61f7992fb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwcmVzZW50YXRpb24lMjBzbGlkZXxlbnwwfHx8fDE3NjMzNjc0NjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Grace Hall's Presentation",
+      "imageUrl": "https://images.unsplash.com/photo-1650802218103-6bb0ac6b98eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcmVzZW50YXRpb24lMjBzbGlkZXxlbnwwfHx8fDE3NjM3NDA4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "presentation slide",
       "employee": "Grace Hall",
       "timestamp": "2024-07-29T10:28:30Z",
       "activityLevel": 95,
       "appName": "Microsoft PowerPoint"
+    },
+    {
+      "id": "6",
+      "description": "Idle Screenshot - Alice",
+      "imageUrl": "https://images.unsplash.com/photo-1650234083203-41aaf2cfeae6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpZGxlJTIwc2NyZWVufGVufDB8fHx8MTc2Mzc0OTc3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "idle screen",
+      "employee": "Alice Johnson",
+      "timestamp": "2024-07-30T14:30:00Z",
+      "activityLevel": 10,
+      "appName": "Desktop"
     }
   ]
 }

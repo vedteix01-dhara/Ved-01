@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -71,7 +72,7 @@ export default function BossDashboard() {
                                     </div>
                                     <div className="pt-2 text-sm">
                                         <div className="font-semibold">{img.description}</div>
-                                        <div className="text-xs text-muted-foreground">{new Date().toLocaleTimeString()}</div>
+                                        <div className="text-xs text-muted-foreground">{new Date(img.timestamp).toLocaleTimeString()}</div>
                                     </div>
                                 </Link>
                             ))}
@@ -79,7 +80,7 @@ export default function BossDashboard() {
                         <ScrollBar orientation="horizontal" />
                     </ScrollArea>
                 </CardContent>
-                <CardFooter className="border-t">
+                <CardFooter className="border-t pt-6">
                     <Button variant="outline" asChild>
                         <Link href="/boss/activity-monitoring">
                             View Detailed Report <ArrowRight className="ml-2 h-4 w-4" />
