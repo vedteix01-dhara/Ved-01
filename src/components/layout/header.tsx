@@ -21,6 +21,8 @@ const pathToTitleMap: Record<string, string> = {
   '/admin': 'Admin Dashboard',
   '/admin/policies': 'Policy Settings',
   '/admin/users': 'User Management',
+  '/admin/teams': 'Team Management',
+  '/admin/departments': 'Department Management',
   '/super-admin': 'Super Admin Dashboard',
 };
 
@@ -30,6 +32,10 @@ function getTitleForPath(path: string): string {
     return pathToTitleMap[path];
   }
   
+  if (path.startsWith('/admin/teams/')) {
+    return 'Team Details';
+  }
+
   if (path.startsWith('/admin/')) {
     const section = path.split('/')[2];
     return `Admin | ${section.charAt(0).toUpperCase() + section.slice(1)}`;
