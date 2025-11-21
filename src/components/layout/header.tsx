@@ -16,6 +16,7 @@ import {
 const pathToTitleMap: Record<string, string> = {
   '/employee': 'Employee Dashboard',
   '/employee/screenshots': 'My Screenshots',
+  '/employee/timeline': 'My Visual Timeline',
   '/boss': 'Boss Dashboard',
   '/boss/activity-timeline': 'Activity Timeline',
   '/boss/activity-monitoring': 'Activity Monitoring',

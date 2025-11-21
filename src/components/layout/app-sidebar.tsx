@@ -31,7 +31,7 @@ import { ThemeToggle } from '../shared/theme-toggle';
 const employeeLinks = [
   { href: '/employee', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/employee/screenshots', icon: Video, label: 'Screenshots' },
-  { href: '#', icon: Activity, label: 'Activity Graph' },
+  { href: '/employee/timeline', icon: GanttChartSquare, label: 'Visual Timeline' },
 ];
 
 const bossLinks = [
