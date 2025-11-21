@@ -26,6 +26,10 @@ export default function LoginPage() {
     router.push('/employee?demo=true');
   };
 
+  const handleBossLogin = () => {
+    router.push('/boss?demo=true');
+  };
+
   return (
     <div className="w-full max-w-md p-6 space-y-6">
       <Card className="shadow-lg">
@@ -63,7 +67,7 @@ export default function LoginPage() {
         <CardHeader>
           <CardTitle className="text-xl flex items-center gap-2">
             <Info className="h-5 w-5 text-primary" />
-            Demo Login
+            Demo Employee Login
           </CardTitle>
           <CardDescription>Use these credentials to explore the employee dashboard in a read-only demo mode.</CardDescription>
         </CardHeader>
@@ -78,6 +82,29 @@ export default function LoginPage() {
             </div>
           <Button onClick={handleDemoLogin} className="w-full">
             Login as Demo Employee
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-xl flex items-center gap-2">
+            <Info className="h-5 w-5 text-primary" />
+            Demo Boss Login
+          </CardTitle>
+          <CardDescription>Use these credentials to explore the boss dashboard.</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="boss-email">Email</Label>
+              <Input id="boss-email" value="boss@company.com" readOnly />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="boss-password">Password</Label>
+              <Input id="boss-password" type="password" value="Boss@1234" readOnly />
+            </div>
+          <Button onClick={handleBossLogin} className="w-full">
+            Login as Demo Boss
           </Button>
         </CardContent>
       </Card>
