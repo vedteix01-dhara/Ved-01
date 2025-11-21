@@ -9,6 +9,7 @@ import {
   Laptop,
   BarChart2,
   AlertOctagon,
+  Camera,
 } from 'lucide-react';
 import { addDays, format } from 'date-fns';
 import { DateRange } from 'react-day-picker';
