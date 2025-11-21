@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -24,6 +23,7 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
 
 const employees = [
   { name: 'Alice Johnson', status: 'Active', avatar: '1', role: 'Designer' },
@@ -37,6 +37,20 @@ const alerts = [
   { employee: 'Bob Williams', message: 'Inactive for 12 minutes.', time: '2m ago' },
   { employee: 'Ethan Davis', message: 'Inactive for 8 minutes.', time: '5m ago' },
 ];
+
+function ClientTimestamp({ timestamp }: { timestamp: string }) {
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return <span>...</span>;
+  }
+
+  return <>{new Date(timestamp).toLocaleTimeString()}</>;
+}
+
 
 export default function BossDashboard() {
   return (
@@ -72,7 +86,9 @@ export default function BossDashboard() {
                                     </div>
                                     <div className="pt-2 text-sm">
                                         <div className="font-semibold">{img.description}</div>
-                                        <div className="text-xs text-muted-foreground">{new Date(img.timestamp).toLocaleTimeString()}</div>
+                                        <div className="text-xs text-muted-foreground">
+                                            <ClientTimestamp timestamp={img.timestamp} />
+                                        </div>
                                     </div>
                                 </Link>
                             ))}
