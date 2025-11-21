@@ -7,6 +7,7 @@ import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { NotificationPanel } from './notification-panel';
+import { UserNav } from './user-nav';
 
 const pathToTitleMap: Record<string, string> = {
   '/employee': 'Employee Dashboard',
@@ -79,8 +80,8 @@ export function Header() {
         <SidebarTrigger />
       </div>
       <h1 className="font-headline text-xl font-semibold md:text-2xl">{title}</h1>
-      <div className="ml-auto flex items-center gap-4">
-        <form className="relative ml-auto flex-1 sm:flex-initial">
+      <div className="ml-auto flex items-center gap-2">
+        <form className="relative ml-auto hidden sm:flex-initial">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
@@ -103,6 +104,7 @@ export function Header() {
             <NotificationPanel />
           </SheetContent>
         </Sheet>
+        <UserNav />
       </div>
     </header>
   );

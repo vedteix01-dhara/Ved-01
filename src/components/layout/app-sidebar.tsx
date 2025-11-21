@@ -59,8 +59,7 @@ const adminLinks = [
   { href: '/admin/users', icon: Users, label: 'User Management' },
   { href: '/admin/teams', icon: Building, label: 'Team Management' },
   { href: '/admin/policies', icon: Shield, label: 'Policy Settings' },
-  { href: '#', icon: FileText, label: 'Logs' },
-  { href: '#', icon: Briefcase, label: 'Export Data' },
+  { href: '/admin/departments', icon: Briefcase, label: 'Departments' },
 ];
 
 const superAdminLinks = [
