@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   Calendar as CalendarIcon,
@@ -80,6 +80,19 @@ const activityLogs = [
     { timestamp: '11:00 AM', type: 'App Usage', detail: 'Switched to "Slack"', status: 'Active' },
     { timestamp: '11:30 AM', type: 'Lock', detail: 'Screen Locked', status: 'Offline' },
 ];
+
+function ClientTimestamp({ timestamp }: { timestamp: string }) {
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  return (
+    <>
+      {isClient ? new Date(timestamp).toLocaleTimeString() : '...'}
+    </>
+  );
+}
 
 export default function ActivityMonitoringPage() {
   const [selectedEmployee, setSelectedEmployee] = useState(employees[0].id);
@@ -192,7 +205,7 @@ export default function ActivityMonitoringPage() {
                       <Badge variant="destructive">Idle</Badge>
                    </div>
                   <div className="absolute bottom-0 w-full rounded-b-md bg-black/50 p-2 text-xs text-white">
-                    {new Date(img.timestamp).toLocaleTimeString()}
+                     <ClientTimestamp timestamp={img.timestamp} />
                   </div>
                 </div>
               ))}
