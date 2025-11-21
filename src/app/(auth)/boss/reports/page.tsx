@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -90,6 +91,51 @@ export default function ReportsPage() {
     from: new Date(2024, 0, 20),
     to: addDays(new Date(2024, 0, 20), 20),
   });
+  
+  const handleExportAll = () => {
+    let csvContent = 'data:text/csv;charset=utf-8,';
+
+    // Section 1: Productivity Report
+    csvContent += 'Team Productivity Report\n';
+    csvContent += 'Name,Productivity (%)\n';
+    productivityData.forEach(row => {
+      csvContent += `${row.name},${row.productivity}\n`;
+    });
+    csvContent += '\n';
+
+    // Section 2: Attendance Summary
+    csvContent += 'Attendance Summary\n';
+    csvContent += 'Status,Value\n';
+    attendanceData.forEach(row => {
+      csvContent += `${row.status},${row.value}\n`;
+    });
+    csvContent += '\n';
+    
+    // Section 3: Application Usage
+    csvContent += 'Application Usage\n';
+    csvContent += 'Application,Time Spent (hours)\n';
+    appUsageData.forEach(row => {
+        csvContent += `${row.name},${row.hours}\n`;
+    });
+    csvContent += '\n';
+
+    // Section 4: Task Completion Rate
+    csvContent += 'Task Completion Rate\n';
+    csvContent += 'Date,Completion Rate (%)\n';
+    taskCompletionData.forEach(row => {
+        csvContent += `${row.date},${row.rate}\n`;
+    });
+    csvContent += '\n';
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encodedUri);
+    link.setAttribute('download', 'all_reports.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
 
   return (
     <div className="space-y-6">
@@ -138,7 +184,7 @@ export default function ReportsPage() {
                 />
               </PopoverContent>
             </Popover>
-             <Button>
+             <Button onClick={handleExportAll}>
               <Download className="mr-2 h-4 w-4" /> Export All
             </Button>
           </div>
