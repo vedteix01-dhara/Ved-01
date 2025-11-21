@@ -43,8 +43,7 @@ const bossLinks = [
   { href: '/boss', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/boss/activity-timeline', icon: GanttChartSquare, label: 'Activity Timeline' },
   { href: '/boss/activity-monitoring', icon: Activity, label: 'Activity Monitoring' },
-  { href: '#', icon: Video, label: 'Screenshots' },
-  { href: '#', icon: Users, label: 'Team List' },
+  { href: '/boss/team-list', icon: Users, label: 'Team List' },
 ];
 
 const adminLinks = [
