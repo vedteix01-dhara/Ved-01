@@ -17,6 +17,7 @@ const pathToTitleMap: Record<string, string> = {
   '/employee': 'Employee Dashboard',
   '/employee/screenshots': 'My Screenshots',
   '/employee/timeline': 'My Visual Timeline',
+  '/employee/my-team': 'My Team',
   '/boss': 'Boss Dashboard',
   '/boss/activity-timeline': 'Activity Timeline',
   '/boss/activity-monitoring': 'Activity Monitoring',
@@ -45,6 +46,10 @@ function getTitleForPath(path: string): string {
   
   if (path.startsWith('/boss/screenshots/')) {
     return 'Screenshot Details';
+  }
+
+  if (path.startsWith('/employee/my-team/')) {
+    return 'Task Tracker';
   }
 
   // Then, check for base paths

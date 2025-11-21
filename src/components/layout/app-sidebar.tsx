@@ -32,6 +32,7 @@ const employeeLinks = [
   { href: '/employee', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/employee/screenshots', icon: Video, label: 'Screenshots' },
   { href: '/employee/timeline', icon: GanttChartSquare, label: 'Visual Timeline' },
+  { href: '/employee/my-team', icon: Users, label: 'My Team' },
 ];
 
 const bossLinks = [

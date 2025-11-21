@@ -50,3 +50,68 @@ export const teams = [
     members: [],
   },
 ];
+
+export const myTeamMembers = [
+  { id: 'usr-1', name: 'Alice Johnson', employeeId: 'EMP001', email: 'alice.j@example.com', role: 'Frontend Developer', status: 'Online', avatar: '1' },
+  { id: 'usr-2', name: 'Bob Williams', employeeId: 'EMP002', email: 'bob.w@example.com', role: 'Backend Developer', status: 'Online', avatar: '2' },
+  { id: 'usr-3', name: 'Charlie Brown', employeeId: 'EMP003', email: 'charlie.b@example.com', role: 'UI/UX Designer', status: 'Offline', avatar: '3' },
+  { id: 'usr-4', name: 'Diana Miller', employeeId: 'EMP004', email: 'diana.m@example.com', role: 'QA Tester', status: 'Online', avatar: '4' },
+  { id: 'usr-5', name: 'Ethan Davis', employeeId: 'EMP005', email: 'ethan.d@example.com', role: 'DevOps Engineer', status: 'Idle', avatar: '5' },
+  { id: 'usr-6', name: 'Fiona Green', employeeId: 'EMP006', email: 'fiona.g@example.com', role: 'Project Manager', status: 'Online', avatar: '6' },
+];
+
+export const assignedTasks = [
+    {
+        id: 'task-001',
+        title: 'Design the new dashboard layout',
+        description: 'Create a high-fidelity mockup for the main employee dashboard, including all required components and responsive states.',
+        assignedBy: 'Charlie Brown',
+        priority: 'High',
+        dueDate: '2024-08-15',
+        status: 'In Progress',
+        progress: 40,
+    },
+    {
+        id: 'task-002',
+        title: 'Develop authentication API endpoints',
+        description: 'Implement secure login, signup, and forgot password API endpoints using Node.js and Express.',
+        assignedBy: 'Bob Williams',
+        priority: 'High',
+        dueDate: '2024-08-10',
+        status: 'Completed',
+        progress: 100,
+    },
+    {
+        id: 'task-003',
+        title: 'Fix responsive issues on the landing page',
+        description: 'Address all reported bugs related to the mobile and tablet views of the main landing page.',
+        assignedBy: 'Alice Johnson',
+        priority: 'Medium',
+        dueDate: '2024-08-05',
+        status: 'In Progress',
+        progress: 75,
+    },
+    {
+        id: 'task-004',
+        title: 'Write unit tests for the policy engine',
+        description: 'Ensure 90%+ test coverage for all functions within the policy enforcement module.',
+        assignedBy: 'Diana Miller',
+        priority: 'Low',
+        dueDate: '2024-08-20',
+        status: 'Not Started',
+        progress: 0,
+    },
+];
+
+export const taskDetails = {
+    'task-001': {
+        ...assignedTasks[0],
+        startDate: '2024-08-01',
+        updates: [
+            { id: 'upd-1', user: 'Charlie Brown', timestamp: '2024-08-01T10:00:00Z', comment: 'Task assigned.', type: 'status' },
+            { id: 'upd-2', user: 'You', timestamp: '2024-08-02T14:30:00Z', comment: 'Initial wireframes are complete. Attached for review.', type: 'file', file: { name: 'wireframes_v1.pdf', size: '2.3 MB' } },
+            { id: 'upd-3', user: 'You', timestamp: '2024-08-03T11:00:00Z', comment: 'Changed status to In Progress.', type: 'status' },
+            { id: 'upd-4', user: 'You', timestamp: '2024-08-04T16:00:00Z', comment: 'Completed the desktop version mockup. Moving to mobile views.', type: 'comment' },
+        ]
+    }
+}
