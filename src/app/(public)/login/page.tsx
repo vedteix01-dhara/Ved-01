@@ -26,9 +26,9 @@ export default function LoginPage() {
               </span>
             </Link>
           </div>
-          <CardTitle className="text-2xl font-bold">Welcome Back</CardTitle>
+          <CardTitle className="text-2xl font-bold">Employee Login</CardTitle>
           <CardDescription>
-            Enter your credentials to access your account.
+            Enter your credentials to access your dashboard.
           </CardDescription>
         </CardHeader>
         <CardContent>

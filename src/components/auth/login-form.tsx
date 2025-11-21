@@ -17,7 +17,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
 const formSchema = z.object({
   email: z.string().email({
@@ -25,9 +24,6 @@ const formSchema = z.object({
   }),
   password: z.string().min(1, {
     message: 'Password is required.',
-  }),
-  role: z.string({
-    required_error: 'Please select a role.',
   }),
 });
 
@@ -40,7 +36,6 @@ export function LoginForm() {
     defaultValues: {
       email: '',
       password: '',
-      role: 'employee',
     },
   });
 
@@ -48,28 +43,13 @@ export function LoginForm() {
     // This is a mock login.
     // In a real app, you would handle authentication here.
     toast({
-      title: 'Login Attempted',
-      description: `Email: ${values.email}, Role: ${values.role}`,
+      title: 'Login Successful',
+      description: `Redirecting to your dashboard...`,
     });
     console.log(values);
 
-    // Role-based redirection
-    switch (values.role) {
-      case 'employee':
-        router.push('/employee');
-        break;
-      case 'boss':
-        router.push('/boss');
-        break;
-      case 'admin':
-        router.push('/admin');
-        break;
-      case 'super-admin':
-        router.push('/super-admin');
-        break;
-      default:
-        router.push('/employee');
-    }
+    // Redirect to employee dashboard
+    router.push('/employee');
   }
 
   return (
@@ -105,29 +85,6 @@ export function LoginForm() {
               <FormControl>
                 <Input type="password" placeholder="••••••••" {...field} />
               </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="role"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Role</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a role to sign in as" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  <SelectItem value="employee">Employee</SelectItem>
-                  <SelectItem value="boss">Boss / Manager</SelectItem>
-                  <SelectItem value="admin">Admin</SelectItem>
-                  <SelectItem value="super-admin">Super Admin</SelectItem>
-                </SelectContent>
-              </Select>
               <FormMessage />
             </FormItem>
           )}
