@@ -59,6 +59,12 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 
 
@@ -352,5 +358,7 @@ export default function TeamListPage() {
     </Tabs>
   );
 }
+
+    
 
     
