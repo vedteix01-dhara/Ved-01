@@ -33,6 +33,8 @@ const employeeLinks = [
   { href: '/employee/screenshots', icon: Video, label: 'Screenshots' },
   { href: '/employee/timeline', icon: GanttChartSquare, label: 'Visual Timeline' },
   { href: '/employee/my-team', icon: Users, label: 'My Team' },
+  { href: '/employee/profile', icon: User, label: 'Profile' },
+  { href: '/employee/settings', icon: Cog, label: 'Settings' },
 ];
 
 const bossLinks = [
