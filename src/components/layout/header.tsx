@@ -5,6 +5,8 @@ import { Bell, Search } from 'lucide-react';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
+import { NotificationPanel } from './notification-panel';
 
 const pathToTitleMap: Record<string, string> = {
   '/employee': 'Employee Dashboard',
@@ -76,14 +78,21 @@ export function Header() {
             className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
           />
         </form>
-        <Button variant="ghost" size="icon" className="relative rounded-full">
-            <Bell className="h-5 w-5" />
-            <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-            </span>
-            <span className="sr-only">Toggle notifications</span>
-        </Button>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="relative rounded-full">
+              <Bell className="h-5 w-5" />
+              <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+              </span>
+              <span className="sr-only">Toggle notifications</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent className="w-[400px] sm:w-[540px] p-0">
+            <NotificationPanel />
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   );
