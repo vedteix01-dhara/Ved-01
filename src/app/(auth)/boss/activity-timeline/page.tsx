@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -8,6 +9,7 @@ import {
   ChevronDown,
   Clock,
   Computer,
+  Loader2,
   Mouse,
   Type,
 } from 'lucide-react';
@@ -43,6 +45,8 @@ import {
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const employees = [
   { id: '1', name: 'Alice Johnson', avatar: '1' },
@@ -50,7 +54,7 @@ const employees = [
   { id: '3', name: 'Charlie Brown', avatar: '3' },
 ];
 
-const timelineData = [
+const initialTimelineData = [
   {
     type: 'screenshot',
     time: '10:05 AM',
@@ -103,9 +107,40 @@ const timelineData = [
   },
 ];
 
+// Function to shuffle array and regenerate timeline data
+const generateNewTimeline = (employee: {name: string, avatar: string}) => {
+    // simple shuffle
+    const shuffledImages = [...placeholderImages].sort(() => 0.5 - Math.random());
+    return initialTimelineData.map((item, index) => {
+        if (item.type === 'screenshot') {
+            return { ...item, image: shuffledImages[index % shuffledImages.length], employee: employee.name };
+        }
+        return item;
+    }).sort((a, b) => new Date(`1970/01/01 ${a.time}`).getTime() - new Date(`1970/01/01 ${b.time}`).getTime());
+}
+
+
 export default function ActivityTimelinePage() {
   const [selectedEmployee, setSelectedEmployee] = useState(employees[0]);
   const [date, setDate] = useState<Date>(new Date());
+  const [timelineData, setTimelineData] = useState(initialTimelineData);
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+
+  const handleLoadTimeline = () => {
+    setIsLoading(true);
+    setTimelineData([]);
+
+    setTimeout(() => {
+        const newData = generateNewTimeline(selectedEmployee);
+        setTimelineData(newData);
+        setIsLoading(false);
+        toast({
+            title: 'Timeline Updated',
+            description: `Showing activity for ${selectedEmployee.name} on ${format(date, 'PPP')}.`
+        });
+    }, 1500);
+  }
 
   return (
     <div className="space-y-6">
@@ -169,70 +204,91 @@ export default function ActivityTimelinePage() {
               </PopoverContent>
             </Popover>
           </div>
-          <Button>
-            Load Timeline <ArrowRight className="ml-2 h-4 w-4" />
+          <Button onClick={handleLoadTimeline} disabled={isLoading}>
+            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <ArrowRight className="mr-2 h-4 w-4" />}
+            {isLoading ? "Loading..." : "Load Timeline"}
           </Button>
         </CardContent>
       </Card>
 
       <div className="relative pl-6">
         <div className="absolute left-6 h-full w-0.5 bg-border -translate-x-1/2"></div>
-        <div className="space-y-8">
-          {timelineData.map((item, index) => (
-            <div key={index} className="flex items-start gap-4">
-              <div className="absolute left-6 mt-1 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-background ring-4 ring-background">
-                {item.type === 'screenshot' ? (
-                   <Avatar className="h-8 w-8">
-                        <AvatarImage src={`https://picsum.photos/seed/${selectedEmployee.avatar}/40/40`} />
-                        <AvatarFallback>{selectedEmployee.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                ) : (
-                  <item.icon className={cn('h-5 w-5', item.color)} />
-                )}
-              </div>
-              <div className="w-full pl-8">
-                <p className="text-sm text-muted-foreground">{item.time}</p>
-                {item.type === 'screenshot' ? (
-                  <Card className="mt-2 overflow-hidden">
-                    <CardHeader className="flex flex-row items-center justify-between p-3">
-                      <p className="text-sm font-medium">
-                        Screenshot captured for {item.employee}
-                      </p>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-6 w-6">
-                            <ChevronDown className="h-4 w-4" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem>Flag for Review</DropdownMenuItem>
-                          <DropdownMenuItem>Add Comment</DropdownMenuItem>
-                          <DropdownMenuItem>Delete</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </CardHeader>
-                    <CardContent className="p-0">
-                      <Image
-                        src={item.image.imageUrl}
-                        alt={item.image.description}
-                        width={800}
-                        height={450}
-                        className="aspect-video w-full object-cover"
-                      />
-                    </CardContent>
-                  </Card>
-                ) : (
-                  <div className="mt-1">
-                    <h4 className="font-semibold">{item.title}</h4>
-                    <p className="text-sm text-muted-foreground">
-                      {item.description}
-                    </p>
-                  </div>
-                )}
-              </div>
+        {isLoading ? (
+            <div className="space-y-8">
+                {[...Array(5)].map((_, index) => (
+                     <div key={index} className="flex items-start gap-4">
+                         <div className="absolute left-6 mt-1 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-background ring-4 ring-background">
+                            <Skeleton className="h-8 w-8 rounded-full" />
+                         </div>
+                         <div className="w-full pl-8">
+                            <Skeleton className="h-4 w-24 mb-2" />
+                            <Skeleton className="h-48 w-full" />
+                         </div>
+                     </div>
+                ))}
             </div>
-          ))}
-        </div>
+        ) : timelineData.length > 0 ? (
+            <div className="space-y-8">
+            {timelineData.map((item, index) => (
+                <div key={index} className="flex items-start gap-4">
+                <div className="absolute left-6 mt-1 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-background ring-4 ring-background">
+                    {item.type === 'screenshot' ? (
+                    <Avatar className="h-8 w-8">
+                            <AvatarImage src={`https://picsum.photos/seed/${selectedEmployee.avatar}/40/40`} />
+                            <AvatarFallback>{selectedEmployee.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                    ) : (
+                    <item.icon className={cn('h-5 w-5', item.color)} />
+                    )}
+                </div>
+                <div className="w-full pl-8">
+                    <p className="text-sm text-muted-foreground">{item.time}</p>
+                    {item.type === 'screenshot' ? (
+                    <Card className="mt-2 overflow-hidden">
+                        <CardHeader className="flex flex-row items-center justify-between p-3">
+                        <p className="text-sm font-medium">
+                            Screenshot captured for {item.employee}
+                        </p>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-6 w-6">
+                                <ChevronDown className="h-4 w-4" />
+                            </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                            <DropdownMenuItem>Flag for Review</DropdownMenuItem>
+                            <DropdownMenuItem>Add Comment</DropdownMenuItem>
+                            <DropdownMenuItem>Delete</DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                        <Image
+                            src={item.image.imageUrl}
+                            alt={item.image.description}
+                            width={800}
+                            height={450}
+                            className="aspect-video w-full object-cover"
+                        />
+                        </CardContent>
+                    </Card>
+                    ) : (
+                    <div className="mt-1">
+                        <h4 className="font-semibold">{item.title}</h4>
+                        <p className="text-sm text-muted-foreground">
+                        {item.description}
+                        </p>
+                    </div>
+                    )}
+                </div>
+                </div>
+            ))}
+            </div>
+        ) : (
+            <div className="flex justify-center items-center h-64">
+                <p className="text-muted-foreground">No activity to display for the selected criteria.</p>
+            </div>
+        )}
       </div>
     </div>
   );
