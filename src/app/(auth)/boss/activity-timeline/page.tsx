@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   ArrowRight,
@@ -122,23 +122,29 @@ const generateNewTimeline = (employee: {name: string, avatar: string}) => {
 
 export default function ActivityTimelinePage() {
   const [selectedEmployee, setSelectedEmployee] = useState(employees[0]);
-  const [date, setDate] = useState<Date>(new Date());
+  const [date, setDate] = useState<Date | undefined>(undefined);
   const [timelineData, setTimelineData] = useState(initialTimelineData);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    setDate(new Date());
+  }, []);
 
   const handleLoadTimeline = () => {
     setIsLoading(true);
     setTimelineData([]);
 
     setTimeout(() => {
-        const newData = generateNewTimeline(selectedEmployee);
-        setTimelineData(newData);
-        setIsLoading(false);
-        toast({
-            title: 'Timeline Updated',
-            description: `Showing activity for ${selectedEmployee.name} on ${format(date, 'PPP')}.`
-        });
+        if (date) {
+            const newData = generateNewTimeline(selectedEmployee);
+            setTimelineData(newData);
+            setIsLoading(false);
+            toast({
+                title: 'Timeline Updated',
+                description: `Showing activity for ${selectedEmployee.name} on ${format(date, 'PPP')}.`
+            });
+        }
     }, 1500);
   }
 
@@ -204,7 +210,7 @@ export default function ActivityTimelinePage() {
               </PopoverContent>
             </Popover>
           </div>
-          <Button onClick={handleLoadTimeline} disabled={isLoading}>
+          <Button onClick={handleLoadTimeline} disabled={isLoading || !date}>
             {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <ArrowRight className="mr-2 h-4 w-4" />}
             {isLoading ? "Loading..." : "Load Timeline"}
           </Button>
