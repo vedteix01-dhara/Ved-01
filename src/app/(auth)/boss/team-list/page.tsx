@@ -222,6 +222,30 @@ export default function TeamListPage() {
   const handleEmployeeAdd = (newEmployee: any) => {
     setEmployees(prev => [newEmployee, ...prev]);
   }
+
+  const exportToCsv = () => {
+    const headers = ['Name', 'Employee ID', 'Email', 'Department', 'Role', 'Status', 'Active Hours'];
+    const rows = employees.map(emp => [
+      emp.name,
+      emp.employeeId,
+      emp.email,
+      emp.department,
+      emp.role,
+      emp.status,
+      emp.activeHours,
+    ]);
+
+    let csvContent = "data:text/csv;charset=utf-8," 
+      + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+    
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "employee_list.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
   
   return (
     <Tabs defaultValue="all">
@@ -254,7 +278,7 @@ export default function TeamListPage() {
               <DropdownMenuCheckboxItem>Offline</DropdownMenuCheckboxItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button size="sm" variant="outline" className="h-8 gap-1">
+          <Button size="sm" variant="outline" className="h-8 gap-1" onClick={exportToCsv}>
             <File className="h-3.5 w-3.5" />
             <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
               Export
