@@ -19,6 +19,7 @@ import {
   Users,
   Video,
   ClipboardCheck,
+  Bell,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -48,6 +49,7 @@ const bossLinks = [
   { href: '/boss/live-view', icon: ScreenShare, label: 'Live View' },
   { href: '/boss/team-list', icon: Users, label: 'Team List' },
   { href: '/boss/tasks', icon: ClipboardCheck, label: 'Task Management' },
+  { href: '/boss/notifications', icon: Bell, label: 'Notifications' },
 ];
 
 const adminLinks = [
