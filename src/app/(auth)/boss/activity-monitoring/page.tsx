@@ -87,9 +87,13 @@ function ClientTimestamp({ timestamp }: { timestamp: string }) {
     setIsClient(true);
   }, []);
 
+  if (!isClient) {
+    return <span>...</span>;
+  }
+
   return (
     <>
-      {isClient ? new Date(timestamp).toLocaleTimeString() : '...'}
+      {new Date(timestamp).toLocaleTimeString()}
     </>
   );
 }

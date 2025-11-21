@@ -8,7 +8,6 @@ import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { NotificationPanel } from './notification-panel';
-import { UserNav } from './user-nav';
 
 const pathToTitleMap: Record<string, string> = {
   '/employee': 'Employee Dashboard',
@@ -101,7 +100,6 @@ export function Header() {
             <NotificationPanel />
           </SheetContent>
         </Sheet>
-        <UserNav />
       </div>
     </header>
   );
