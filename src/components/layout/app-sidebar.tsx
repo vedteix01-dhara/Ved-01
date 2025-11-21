@@ -30,7 +30,7 @@ import { ThemeToggle } from '../shared/theme-toggle';
 
 const employeeLinks = [
   { href: '/employee', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '#', icon: Video, label: 'Screenshots' },
+  { href: '/employee/screenshots', icon: Video, label: 'Screenshots' },
   { href: '#', icon: Activity, label: 'Activity Graph' },
 ];
 
@@ -72,6 +72,9 @@ function getRoleConfig(pathname: string) {
     }
     if (pathname.startsWith('/boss/')) {
         return pathToRoleMap['/boss'];
+    }
+     if (pathname.startsWith('/employee/')) {
+        return pathToRoleMap['/employee'];
     }
     const basePath = '/' + (pathname.split('/')[1] || '');
     return pathToRoleMap[basePath] || { links: [], role: 'User' };
