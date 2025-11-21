@@ -76,8 +76,12 @@ export function Header() {
             className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
           />
         </form>
-        <Button variant="ghost" size="icon" className="rounded-full">
+        <Button variant="ghost" size="icon" className="relative rounded-full">
             <Bell className="h-5 w-5" />
+            <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+            </span>
             <span className="sr-only">Toggle notifications</span>
         </Button>
       </div>
