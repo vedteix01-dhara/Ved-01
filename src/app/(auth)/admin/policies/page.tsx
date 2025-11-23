@@ -21,8 +21,18 @@ import {
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useToast } from '@/hooks/use-toast';
 
 export default function PolicySettingsPage() {
+  const { toast } = useToast();
+
+  const handleSaveChanges = () => {
+    toast({
+      title: 'Policies Updated',
+      description: 'Your changes to the policy settings have been saved.',
+    });
+  };
+
   return (
     <Tabs defaultValue="general">
       <TabsList className="grid w-full grid-cols-2">
@@ -93,7 +103,7 @@ export default function PolicySettingsPage() {
             </div>
           </CardContent>
           <CardFooter className="border-t px-6 py-4">
-            <Button>Save Changes</Button>
+            <Button onClick={handleSaveChanges}>Save Changes</Button>
           </CardFooter>
         </Card>
       </TabsContent>
