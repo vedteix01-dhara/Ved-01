@@ -1,3 +1,4 @@
+
 'use client';
 import { usePathname } from 'next/navigation';
 import { Bell, Search } from 'lucide-react';
@@ -10,6 +11,7 @@ import { NotificationPanel } from './notification-panel';
 import { UserNav } from './user-nav';
 
 const pathToTitleMap: Record<string, string> = {
+  '/home': 'Home',
   '/employee': 'Employee Dashboard',
   '/employee/screenshots': 'My Screenshots',
   '/employee/timeline': 'My Visual Timeline',

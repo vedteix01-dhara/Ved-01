@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -48,8 +49,8 @@ export function LoginForm() {
     });
     console.log(values);
 
-    // Redirect to employee dashboard
-    router.push('/employee');
+    // Redirect to home dashboard
+    router.push('/home');
   }
 
   return (

@@ -23,7 +23,7 @@ export default function LoginPage() {
   const handleDemoLogin = () => {
     // In a real app, you might set a demo flag in a global state
     // and then redirect. For this mock, we just redirect.
-    router.push('/employee?demo=true');
+    router.push('/home?demo=true');
   };
 
   const handleBossLogin = () => {

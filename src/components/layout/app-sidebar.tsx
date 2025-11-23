@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -21,6 +22,7 @@ import {
   ClipboardCheck,
   Bell,
   BarChartHorizontal,
+  Home,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -33,6 +35,10 @@ import {
   SidebarSeparator,
 } from '@/components/ui/sidebar';
 import { ThemeToggle } from '../shared/theme-toggle';
+
+const sharedLinks = [
+    { href: '/home', icon: Home, label: 'Home' },
+];
 
 const employeeLinks = [
   { href: '/employee', icon: LayoutDashboard, label: 'Dashboard' },
@@ -71,6 +77,7 @@ const superAdminLinks = [
 ];
 
 const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string }> = {
+  '/home': { links: [], role: 'User' },
   '/employee': { links: employeeLinks, role: 'Employee' },
   '/boss': { links: bossLinks, role: 'Boss' },
   '/admin': { links: adminLinks, role: 'Admin' },
@@ -78,15 +85,10 @@ const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string 
 };
 
 function getRoleConfig(pathname: string) {
-    if (pathname.startsWith('/admin/')) {
-        return pathToRoleMap['/admin'];
-    }
-    if (pathname.startsWith('/boss/')) {
-        return pathToRoleMap['/boss'];
-    }
-     if (pathname.startsWith('/employee/')) {
-        return pathToRoleMap['/employee'];
-    }
+    if (pathname.startsWith('/home')) return { links: [], role: 'User' };
+    if (pathname.startsWith('/admin/')) return pathToRoleMap['/admin'];
+    if (pathname.startsWith('/boss/')) return pathToRoleMap['/boss'];
+    if (pathname.startsWith('/employee/')) return pathToRoleMap['/employee'];
     const basePath = '/' + (pathname.split('/')[1] || '');
     return pathToRoleMap[basePath] || { links: [], role: 'User' };
 }
@@ -96,12 +98,17 @@ export function AppSidebar() {
   const { links, role } = getRoleConfig(pathname);
 
   const isActive = (href: string) => {
+     if (href === '/home') {
+        return pathname.startsWith(href);
+    }
     // Exact match for dashboards, startsWith for sub-pages
     if (href === '/boss' || href === '/employee' || href === '/admin' || href === '/super-admin') {
       return pathname === href;
     }
     return pathname.startsWith(href) && href !== '/';
   };
+  
+  const allLinks = [...sharedLinks, ...links];
 
   return (
     <Sidebar>
@@ -122,7 +129,9 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {links.map((link) => (
+          {allLinks.map((link, index) => (
+            <>
+             {link.href === '/employee' && <SidebarSeparator className="my-2" />}
             <SidebarMenuItem key={link.label}>
               <Link href={link.href}>
                 <SidebarMenuButton
@@ -134,6 +143,7 @@ export function AppSidebar() {
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
+            </>
           ))}
         </SidebarMenu>
       </SidebarContent>
