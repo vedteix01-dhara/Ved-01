@@ -1,13 +1,17 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   MoreVertical,
   PlusCircle,
   Users,
-  BarChart,
   UserCheck,
 } from 'lucide-react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,15 +24,132 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from '@/components/ui/dialog';
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Progress } from '@/components/ui/progress';
-import { teams } from '@/lib/mock-data';
+import { teams as initialTeams, myTeamMembers } from '@/lib/mock-data';
+import { useToast } from '@/hooks/use-toast';
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+const teamSchema = z.object({
+  name: z.string().min(2, { message: "Team name must be at least 2 characters." }),
+  description: z.string().min(1, { message: "Description is required." }),
+  manager: z.string().min(1, { message: "Please select a manager." }),
+});
+
+type TeamFormValues = z.infer<typeof teamSchema>;
+
+function AddTeamDialog({ onTeamAdd }: { onTeamAdd: (data: any) => void }) {
+  const [open, setOpen] = useState(false);
+  const { toast } = useToast();
+  const form = useForm<TeamFormValues>({
+    resolver: zodResolver(teamSchema),
+    defaultValues: {
+      name: '',
+      description: '',
+    }
+  });
+
+  const onSubmit = (data: TeamFormValues) => {
+    const manager = myTeamMembers.find(m => m.name === data.manager);
+    const newTeam = {
+      id: `team-${data.name.toLowerCase().replace(/\s/g, '-')}`,
+      name: data.name,
+      description: data.description,
+      manager: data.manager,
+      managerAvatar: manager?.avatar || String(Math.floor(Math.random() * 20) + 1),
+      memberCount: 1,
+      activeMembers: 0,
+      productivity: 0,
+      members: [],
+    };
+    onTeamAdd(newTeam);
+    toast({
+      title: 'Team Created',
+      description: `The "${data.name}" team has been successfully created.`,
+    });
+    form.reset();
+    setOpen(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          Add New Team
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <DialogHeader>
+            <DialogTitle>Create New Team</DialogTitle>
+            <DialogDescription>
+              Fill in the details below to create a new team.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="name">Team Name</Label>
+              <Input id="name" {...form.register('name')} />
+              {form.formState.errors.name && <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>}
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="description">Description</Label>
+              <Textarea id="description" {...form.register('description')} />
+              {form.formState.errors.description && <p className="text-sm text-destructive">{form.formState.errors.description.message}</p>}
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="manager">Assign Manager</Label>
+               <Select onValueChange={(value) => form.setValue('manager', value)}>
+                  <SelectTrigger>
+                      <SelectValue placeholder="Select a manager" />
+                  </SelectTrigger>
+                  <SelectContent>
+                      {myTeamMembers.map(member => (
+                          <SelectItem key={member.id} value={member.name}>{member.name}</SelectItem>
+                      ))}
+                  </SelectContent>
+              </Select>
+              {form.formState.errors.manager && <p className="text-sm text-destructive">{form.formState.errors.manager.message}</p>}
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+                <Button type="button" variant="ghost">Cancel</Button>
+            </DialogClose>
+            <Button type="submit">Create Team</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 
 export default function TeamManagementPage() {
+  const [teams, setTeams] = useState(initialTeams);
+
+  const handleTeamAdd = (newTeam: any) => {
+    setTeams(prev => [newTeam, ...prev]);
+  }
+
   return (
     <div className="space-y-6">
        <div className="flex items-center justify-between">
@@ -38,10 +159,7 @@ export default function TeamManagementPage() {
                 Create, organize, and manage teams within your organization.
             </p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add New Team
-        </Button>
+        <AddTeamDialog onTeamAdd={handleTeamAdd} />
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {teams.map((team) => (
