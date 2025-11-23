@@ -129,10 +129,10 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {allLinks.map((link, index) => (
-            <>
+          {allLinks.map((link) => (
+            <React.Fragment key={link.href}>
              {link.href === '/employee' && <SidebarSeparator className="my-2" />}
-            <SidebarMenuItem key={link.label}>
+            <SidebarMenuItem>
               <Link href={link.href}>
                 <SidebarMenuButton
                   isActive={isActive(link.href)}
@@ -143,7 +143,7 @@ export function AppSidebar() {
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
-            </>
+            </React.Fragment>
           ))}
         </SidebarMenu>
       </SidebarContent>
