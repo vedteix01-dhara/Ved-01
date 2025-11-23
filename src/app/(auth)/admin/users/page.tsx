@@ -1,8 +1,8 @@
+
 import {
   File,
   ListFilter,
   PlusCircle,
-  Search,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -23,7 +23,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -39,7 +38,16 @@ import {
   TabsTrigger,
 } from '@/components/ui/tabs';
 
-const users = [
+type User = {
+  name: string;
+  email: string;
+  avatar: string;
+  role: string;
+  status: 'Active' | 'Inactive';
+  lastLogin: string;
+};
+
+const users: User[] = [
   {
     name: 'Olivia Martin',
     email: 'olivia.martin@email.com',
@@ -82,6 +90,88 @@ const users = [
   },
 ];
 
+const adminRoles = ['Admin', 'Super Admin'];
+const activeUsers = users.filter((user) => user.status === 'Active');
+const inactiveUsers = users.filter((user) => user.status === 'Inactive');
+const adminUsers = users.filter((user) => adminRoles.includes(user.role));
+
+function UserTable({ users }: { users: User[] }) {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>User</TableHead>
+          <TableHead>Role</TableHead>
+          <TableHead className="hidden md:table-cell">Status</TableHead>
+          <TableHead className="hidden md:table-cell">Last Login</TableHead>
+          <TableHead>
+            <span className="sr-only">Actions</span>
+          </TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {users.map((user) => (
+          <TableRow key={user.email}>
+            <TableCell>
+              <div className="flex items-center gap-3">
+                <Avatar className="h-9 w-9">
+                  <AvatarImage
+                    src={`https://picsum.photos/seed/${user.avatar}/40/40`}
+                    alt={user.name}
+                  />
+                  <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className="grid gap-0.5">
+                  <span className="font-medium">{user.name}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {user.email}
+                  </span>
+                </div>
+              </div>
+            </TableCell>
+            <TableCell>
+              <Badge variant="outline">{user.role}</Badge>
+            </TableCell>
+            <TableCell className="hidden md:table-cell">
+              <Badge
+                variant={user.status === 'Active' ? 'default' : 'secondary'}
+                className={
+                  user.status === 'Active'
+                    ? 'bg-accent text-accent-foreground'
+                    : ''
+                }
+              >
+                {user.status}
+              </Badge>
+            </TableCell>
+            <TableCell className="hidden md:table-cell">
+              {user.lastLogin}
+            </TableCell>
+            <TableCell>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button aria-haspopup="true" size="icon" variant="ghost">
+                    <span className="sr-only">Toggle menu</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                  <DropdownMenuItem>Edit</DropdownMenuItem>
+                  <DropdownMenuItem>Disable</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="text-destructive">
+                    Delete
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
 export default function UserManagementPage() {
   return (
     <Tabs defaultValue="all">
@@ -107,9 +197,7 @@ export default function UserManagementPage() {
             <DropdownMenuContent align="end">
               <DropdownMenuLabel>Filter by role</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuCheckboxItem checked>
-                Employee
-              </DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem checked>Employee</DropdownMenuCheckboxItem>
               <DropdownMenuCheckboxItem>Boss</DropdownMenuCheckboxItem>
               <DropdownMenuCheckboxItem>Admin</DropdownMenuCheckboxItem>
               <DropdownMenuCheckboxItem>Super Admin</DropdownMenuCheckboxItem>
@@ -129,92 +217,29 @@ export default function UserManagementPage() {
           </Button>
         </div>
       </div>
-      <TabsContent value="all">
-        <Card>
-          <CardHeader>
-            <CardTitle>User Management</CardTitle>
-            <CardDescription>
-              Manage all users in your organization, assign roles, and view
-              their status.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>User</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead className="hidden md:table-cell">
-                    Status
-                  </TableHead>
-                  <TableHead className="hidden md:table-cell">
-                    Last Login
-                  </TableHead>
-                  <TableHead>
-                    <span className="sr-only">Actions</span>
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {users.map((user) => (
-                  <TableRow key={user.email}>
-                    <TableCell>
-                      <div className="flex items-center gap-3">
-                        <Avatar className="h-9 w-9">
-                          <AvatarImage
-                            src={`https://picsum.photos/seed/${user.avatar}/40/40`}
-                            alt={user.name}
-                          />
-                          <AvatarFallback>
-                            {user.name.charAt(0)}
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="grid gap-0.5">
-                            <span className="font-medium">{user.name}</span>
-                            <span className="text-xs text-muted-foreground">{user.email}</span>
-                        </div>
-                      </div>
-                    </TableCell>
-                     <TableCell>
-                        <Badge variant="outline">{user.role}</Badge>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      <Badge variant={user.status === 'Active' ? 'default' : 'secondary'} className={user.status === 'Active' ? 'bg-accent text-accent-foreground' : ''}>
-                        {user.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="hidden md:table-cell">
-                      {user.lastLogin}
-                    </TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            aria-haspopup="true"
-                            size="icon"
-                            variant="ghost"
-                          >
-                            <span className="sr-only">Toggle menu</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem>Edit</DropdownMenuItem>
-                          <DropdownMenuItem>Disable</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem className="text-destructive">
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      </TabsContent>
+      <Card className="mt-4">
+        <CardHeader>
+          <CardTitle>User Management</CardTitle>
+          <CardDescription>
+            Manage all users in your organization, assign roles, and view their
+            status.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <TabsContent value="all">
+            <UserTable users={users} />
+          </TabsContent>
+          <TabsContent value="active">
+            <UserTable users={activeUsers} />
+          </TabsContent>
+          <TabsContent value="inactive">
+            <UserTable users={inactiveUsers} />
+          </TabsContent>
+          <TabsContent value="admins">
+            <UserTable users={adminUsers} />
+          </TabsContent>
+        </CardContent>
+      </Card>
     </Tabs>
   );
 }
