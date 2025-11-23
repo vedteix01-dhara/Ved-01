@@ -1,3 +1,4 @@
+
 'use client';
 
 import { notFound } from 'next/navigation';
@@ -43,11 +44,11 @@ import {
 } from '@/components/ui/dropdown-menu';
 
 export default function TeamDetailsPage({
-  params,
+  params: { teamId },
 }: {
   params: { teamId: string };
 }) {
-  const team = teams.find((t) => t.id === params.teamId);
+  const team = teams.find((t) => t.id === teamId);
 
   if (!team) {
     notFound();
