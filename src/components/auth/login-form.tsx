@@ -16,54 +16,39 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
 
 const formSchema = z.object({
-  email: z.string().email({
-    message: 'Please enter a valid email address.',
-  }),
+  email: z.string().min(1, 'User ID is required.'),
   password: z.string().min(1, {
     message: 'Password is required.',
   }),
 });
 
-export function LoginForm() {
-  const { toast } = useToast();
-  const router = useRouter();
+type LoginFormProps = {
+  defaultValues: { email: string; password: string };
+  onLogin: (values: z.infer<typeof formSchema>) => void;
+};
 
+export function LoginForm({ defaultValues, onLogin }: LoginFormProps) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: defaultValues.email || '',
+      password: defaultValues.password || '',
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // This is a mock login.
-    // In a real app, you would handle authentication here.
-    toast({
-      title: 'Login Successful',
-      description: `Redirecting to your dashboard...`,
-    });
-    console.log(values);
-
-    // Redirect to home dashboard
-    router.push('/home');
-  }
-
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onLogin)} className="space-y-4 pt-4">
         <FormField
           control={form.control}
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>User ID</FormLabel>
               <FormControl>
-                <Input placeholder="name@example.com" {...field} />
+                <Input placeholder="Enter your User ID" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -91,17 +76,8 @@ export function LoginForm() {
           )}
         />
         <Button type="submit" className="w-full">
-          Sign In
+          Login
         </Button>
-        <div className="mt-4 text-center text-sm">
-          Don&apos;t have an account?{' '}
-          <Link
-            href="/signup"
-            className="font-medium text-primary hover:underline"
-          >
-            Sign up
-          </Link>
-        </div>
       </form>
     </Form>
   );

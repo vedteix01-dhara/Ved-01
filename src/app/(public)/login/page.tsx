@@ -1,7 +1,10 @@
 
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Shield } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -9,25 +12,43 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LoginForm } from '@/components/auth/login-form';
-import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Shield, Info } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Button } from '@/components/ui/button';
+
+type Role = 'employee' | 'boss' | 'organizer';
+
+const demoCredentials = {
+  employee: {
+    email: 'employee_demo',
+    password: 'emp@123',
+    redirect: '/employee',
+  },
+  boss: {
+    email: 'boss_demo',
+    password: 'boss@123',
+    redirect: '/boss',
+  },
+  organizer: {
+    email: 'organizer_demo',
+    password: 'org@123',
+    redirect: '/admin',
+  },
+};
 
 export default function LoginPage() {
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState<Role>('employee');
 
-  const handleDemoLogin = () => {
-    // In a real app, you might set a demo flag in a global state
-    // and then redirect. For this mock, we just redirect.
-    router.push('/home?demo=true');
-  };
-
-  const handleBossLogin = () => {
-    router.push('/boss?demo=true');
+  const handleLogin = (values: { email: string; password: string }) => {
+    const creds = demoCredentials[activeTab];
+    if (values.email === creds.email && values.password === creds.password) {
+      router.push(creds.redirect);
+    } else {
+      // In a real app, you would show a toast or form error
+      alert('Invalid ID or Password. Please try again.');
+    }
   };
 
   return (
@@ -44,68 +65,61 @@ export default function LoginPage() {
               </span>
             </Link>
           </div>
-          <CardTitle className="text-2xl font-bold">Employee Login</CardTitle>
+          <CardTitle className="text-2xl font-bold">Sign In</CardTitle>
           <CardDescription>
-            Enter your credentials to access your dashboard.
+            Select your role to access your dashboard.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <LoginForm />
+          <Tabs
+            defaultValue="employee"
+            className="w-full"
+            onValueChange={(value) => setActiveTab(value as Role)}
+          >
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="employee">Employee</TabsTrigger>
+              <TabsTrigger value="boss">Boss</TabsTrigger>
+              <TabsTrigger value="organizer">Organizer</TabsTrigger>
+            </TabsList>
+            <TabsContent value="employee">
+              <LoginForm
+                key="employee"
+                defaultValues={demoCredentials.employee}
+                onLogin={handleLogin}
+              />
+            </TabsContent>
+            <TabsContent value="boss">
+              <LoginForm
+                key="boss"
+                defaultValues={demoCredentials.boss}
+                onLogin={handleLogin}
+              />
+            </TabsContent>
+            <TabsContent value="organizer">
+              <LoginForm
+                key="organizer"
+                defaultValues={demoCredentials.organizer}
+                onLogin={handleLogin}
+              />
+            </TabsContent>
+          </Tabs>
+
+          <div className="mt-4 text-center text-xs text-muted-foreground">
+            Use demo ID and password for testing
+          </div>
+
           <Separator className="my-6" />
           <div className="space-y-4">
-            <Button variant="outline" className="w-full">
-              Sign in with Google
-            </Button>
-            <Button variant="outline" className="w-full">
-              Sign in with Microsoft
-            </Button>
+            <div className="mt-4 text-center text-sm">
+              Don&apos;t have an account?{' '}
+              <Link
+                href="/signup"
+                className="font-medium text-primary hover:underline"
+              >
+                Sign up
+              </Link>
+            </div>
           </div>
-        </CardContent>
-      </Card>
-
-      <Card className="shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-xl flex items-center gap-2">
-            <Info className="h-5 w-5 text-primary" />
-            Demo Employee Login
-          </CardTitle>
-          <CardDescription>Use these credentials to explore the employee dashboard in a read-only demo mode.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="demo-email">Email</Label>
-              <Input id="demo-email" value="demo@company.com" readOnly />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="demo-password">Password</Label>
-              <Input id="demo-password" type="password" value="Demo@1234" readOnly />
-            </div>
-          <Button onClick={handleDemoLogin} className="w-full">
-            Login as Demo Employee
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card className="shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-xl flex items-center gap-2">
-            <Info className="h-5 w-5 text-primary" />
-            Demo Boss Login
-          </CardTitle>
-          <CardDescription>Use these credentials to explore the boss dashboard.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="boss-email">Email</Label>
-              <Input id="boss-email" value="boss@company.com" readOnly />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="boss-password">Password</Label>
-              <Input id="boss-password" type="password" value="Boss@1234" readOnly />
-            </div>
-          <Button onClick={handleBossLogin} className="w-full">
-            Login as Demo Boss
-          </Button>
         </CardContent>
       </Card>
     </div>
