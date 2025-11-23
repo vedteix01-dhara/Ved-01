@@ -1,9 +1,12 @@
 
-import {
-  File,
-  ListFilter,
-  PlusCircle,
-} from 'lucide-react';
+'use client';
+
+import { useState } from 'react';
+import { File, ListFilter, PlusCircle } from 'lucide-react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -14,6 +17,16 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -37,6 +50,16 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/tabs';
+import { useToast } from '@/hooks/use-toast';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 type User = {
   name: string;
@@ -47,7 +70,7 @@ type User = {
   lastLogin: string;
 };
 
-const users: User[] = [
+const initialUsers: User[] = [
   {
     name: 'Olivia Martin',
     email: 'olivia.martin@email.com',
@@ -90,10 +113,112 @@ const users: User[] = [
   },
 ];
 
-const adminRoles = ['Admin', 'Super Admin'];
-const activeUsers = users.filter((user) => user.status === 'Active');
-const inactiveUsers = users.filter((user) => user.status === 'Inactive');
-const adminUsers = users.filter((user) => adminRoles.includes(user.role));
+const userSchema = z.object({
+  name: z.string().min(1, 'Name is required'),
+  email: z.string().email('Invalid email address'),
+  role: z.string().min(1, 'Role is required'),
+});
+
+type UserFormValues = z.infer<typeof userSchema>;
+
+function AddUserDialog({ onUserAdd }: { onUserAdd: (data: User) => void }) {
+  const [open, setOpen] = useState(false);
+  const { toast } = useToast();
+  const form = useForm<UserFormValues>({
+    resolver: zodResolver(userSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      role: '',
+    },
+  });
+
+  const onSubmit = (data: UserFormValues) => {
+    const newUser: User = {
+      ...data,
+      avatar: String(Math.floor(Math.random() * 50) + 1),
+      status: 'Active',
+      lastLogin: new Date().toISOString().split('T')[0],
+    };
+    onUserAdd(newUser);
+    toast({
+      title: 'User Added',
+      description: `${data.name} has been successfully added.`,
+    });
+    form.reset();
+    setOpen(false);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button size="sm" className="h-8 gap-1">
+          <PlusCircle className="h-3.5 w-3.5" />
+          <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+            Add User
+          </span>
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <DialogHeader>
+            <DialogTitle>Add New User</DialogTitle>
+            <DialogDescription>
+              Fill in the details to add a new user to the organization.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="name">Full Name</Label>
+              <Input id="name" {...form.register('name')} />
+              {form.formState.errors.name && (
+                <p className="text-sm text-destructive">
+                  {form.formState.errors.name.message}
+                </p>
+              )}
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="email">Email</Label>
+              <Input id="email" type="email" {...form.register('email')} />
+              {form.formState.errors.email && (
+                <p className="text-sm text-destructive">
+                  {form.formState.errors.email.message}
+                </p>
+              )}
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="role">Role</Label>
+              <Select onValueChange={(value) => form.setValue('role', value)}>
+                <SelectTrigger id="role">
+                  <SelectValue placeholder="Select a role" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Employee">Employee</SelectItem>
+                  <SelectItem value="Boss">Boss</SelectItem>
+                  <SelectItem value="Admin">Admin</SelectItem>
+                  <SelectItem value="Super Admin">Super Admin</SelectItem>
+                </SelectContent>
+              </Select>
+              {form.formState.errors.role && (
+                <p className="text-sm text-destructive">
+                  {form.formState.errors.role.message}
+                </p>
+              )}
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button type="button" variant="ghost">
+                Cancel
+              </Button>
+            </DialogClose>
+            <Button type="submit">Add User</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 function UserTable({ users }: { users: User[] }) {
   return (
@@ -173,6 +298,17 @@ function UserTable({ users }: { users: User[] }) {
 }
 
 export default function UserManagementPage() {
+  const [users, setUsers] = useState(initialUsers);
+
+  const handleUserAdd = (newUser: User) => {
+    setUsers((prev) => [newUser, ...prev]);
+  };
+
+  const adminRoles = ['Admin', 'Super Admin'];
+  const activeUsers = users.filter((user) => user.status === 'Active');
+  const inactiveUsers = users.filter((user) => user.status === 'Inactive');
+  const adminUsers = users.filter((user) => adminRoles.includes(user.role));
+
   return (
     <Tabs defaultValue="all">
       <div className="flex items-center">
@@ -209,12 +345,7 @@ export default function UserManagementPage() {
               Export
             </span>
           </Button>
-          <Button size="sm" className="h-8 gap-1">
-            <PlusCircle className="h-3.5 w-3.5" />
-            <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-              Add User
-            </span>
-          </Button>
+          <AddUserDialog onUserAdd={handleUserAdd} />
         </div>
       </div>
       <Card className="mt-4">
