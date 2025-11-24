@@ -70,19 +70,15 @@ function getTitleForPath(path: string): string {
 }
 
 const navLinks = [
-  { name: 'Real-time Status', href: '/real-time-status' },
-  { name: 'Automatic Screenshots', href: '/automatic-screenshots' },
-  { name: 'App & Website Usage', href: '/app-usage' },
-  { name: 'Idle Time Detection', href: '/idle-time-detection' },
-  { name: 'Activity Timeline', href: '/activity-timeline' },
-  { name: 'Productivity Trends', href: '/productivity-trends' },
+  { name: 'About', href: '/#about' },
+  { name: 'Features', href: '/#features' },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const title = getTitleForPath(pathname);
 
-  const isPublicRoute = ['/', '/login', '/signup', '/real-time-status', '/automatic-screenshots', '/app-usage', '/idle-time-detection', '/activity-timeline', '/productivity-trends'].includes(pathname);
+  const isPublicRoute = ['/', '/login', '/signup'].includes(pathname) || pathname.startsWith('/#');
   const isAuthenticatedRoute = !isPublicRoute;
 
   return (
@@ -121,12 +117,10 @@ export function Header() {
                 <NavigationMenuList>
                   {navLinks.map((link) => (
                     <NavigationMenuItem key={link.name}>
-                      <Link href={link.href} legacyBehavior passHref>
-                        <NavigationMenuLink
-                          className={navigationMenuTriggerStyle()}
-                        >
-                          {link.name}
-                        </NavigationMenuLink>
+                       <Link href={link.href} legacyBehavior passHref>
+                          <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                              {link.name}
+                          </NavigationMenuLink>
                       </Link>
                     </NavigationMenuItem>
                   ))}

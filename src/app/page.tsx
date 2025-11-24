@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -11,7 +12,9 @@ import {
   Clock,
   GanttChartSquare,
   TrendingUp,
+  CheckCircle,
 } from 'lucide-react';
+import Image from 'next/image';
 import { FeatureCard } from '@/components/landing/feature-card';
 import { LandingFooter } from '@/components/landing/footer';
 import { Header } from '@/components/layout/header';
@@ -67,6 +70,15 @@ const features = [
   },
 ];
 
+const aboutFeatures = [
+    'Real-time employee monitoring',
+    'Automatic screenshots',
+    'App & website usage tracking',
+    'Idle time alerts',
+    'Activity timeline view',
+    'Productivity analytics',
+]
+
 export default function LandingPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -93,9 +105,46 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+        
+        {/* About Section */}
+        <section id="about" className="bg-gray-50/70 py-20 md:py-28">
+          <div className="container mx-auto px-4">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="space-y-6">
+                <h2 className="font-headline text-3xl font-bold text-gray-900 md:text-4xl">
+                  About Our Platform
+                </h2>
+                <p className="text-lg text-primary font-semibold">
+                  A smart workforce monitoring and productivity management solution.
+                </p>
+                <p className="text-gray-600">
+                  SentinelWatch was created to provide organizations with a clear and ethical way to understand workforce productivity. We solve the challenge of remote and hybrid work management by offering transparent tools that help teams stay focused and efficient. Our platform empowers companies to identify bottlenecks, optimize workflows, and support employees, while providing staff with the data they need to self-manage and grow.
+                </p>
+                <ul className="space-y-3">
+                  {aboutFeatures.map((feature, index) => (
+                    <li key={index} className="flex items-center gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-500" />
+                      <span className="text-gray-700">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <Image 
+                  src="https://picsum.photos/seed/about-us/800/600"
+                  alt="About SentinelWatch Platform"
+                  width={800}
+                  height={600}
+                  className="rounded-lg shadow-lg"
+                  data-ai-hint="team collaboration dashboard"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Feature Section */}
-        <section id="features" className="bg-gray-50/70 py-20 md:py-28">
+        <section id="features" className="py-20 md:py-28">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-3xl text-center">
               <h2 className="font-headline text-3xl font-bold text-gray-900 md:text-4xl">
