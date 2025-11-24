@@ -43,6 +43,7 @@ const sharedLinks = [
 
 const organizerLinks = [
   { href: '/organizer/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { href: '/admin', icon: Shield, label: 'Admin' },
   { href: '/organizer/teams', icon: Users, label: 'Teams' },
   { href: '/organizer/management', icon: Building, label: 'Management' },
 ];
@@ -83,23 +84,23 @@ const superAdminLinks = [
   { href: '#', icon: Cog, label: 'Global Settings' },
 ];
 
-const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string }> = {
-  '/home': { links: [], role: 'User' },
-  '/organizer': { links: organizerLinks, role: 'Organizer' },
-  '/employee': { links: employeeLinks, role: 'Employee' },
-  '/boss': { links: bossLinks, role: 'Boss' },
-  '/admin': { links: adminLinks, role: 'Admin' },
-  '/super-admin': { links: superAdminLinks, role: 'Super Admin' },
-};
-
 function getRoleConfig(pathname: string) {
     if (pathname.startsWith('/home')) return { links: [], role: 'User' };
-    if (pathname.startsWith('/organizer')) return pathToRoleMap['/organizer'];
-    if (pathname.startsWith('/admin/')) return pathToRoleMap['/admin'];
-    if (pathname.startsWith('/boss/')) return pathToRoleMap['/boss'];
-    if (pathname.startsWith('/employee/')) return pathToRoleMap['/employee'];
+    if (pathname.startsWith('/organizer')) return { links: organizerLinks, role: 'Organizer' };
+    if (pathname.startsWith('/admin')) return { links: adminLinks, role: 'Admin' };
+    if (pathname.startsWith('/boss')) return { links: bossLinks, role: 'Boss' };
+    if (pathname.startsWith('/employee')) return { links: employeeLinks, role: 'Employee' };
+    if (pathname.startsWith('/super-admin')) return { links: superAdminLinks, role: 'Super Admin' };
+    
     const basePath = '/' + (pathname.split('/')[1] || '');
-    return pathToRoleMap[basePath] || { links: [], role: 'User' };
+     switch (basePath) {
+        case '/organizer': return { links: organizerLinks, role: 'Organizer' };
+        case '/admin': return { links: adminLinks, role: 'Admin' };
+        case '/boss': return { links: bossLinks, role: 'Boss' };
+        case '/employee': return { links: employeeLinks, role: 'Employee' };
+        case '/super-admin': return { links: superAdminLinks, role: 'Super Admin' };
+        default: return { links: [], role: 'User' };
+    }
 }
 
 export function AppSidebar() {
@@ -107,11 +108,11 @@ export function AppSidebar() {
   const { links, role } = getRoleConfig(pathname);
 
   const isActive = (href: string) => {
-     if (href === '/home') {
+     if (href === '/home' || href === '/admin') {
         return pathname.startsWith(href);
     }
     // Exact match for dashboards, startsWith for sub-pages
-    if (href === '/boss' || href === '/employee' || href === '/admin' || href === '/super-admin' || href === '/organizer/dashboard') {
+    if (href === '/boss' || href === '/employee' || href === '/super-admin' || href === '/organizer/dashboard') {
       return pathname === href;
     }
     return pathname.startsWith(href) && href !== '/';
