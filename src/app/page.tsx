@@ -105,7 +105,7 @@ export default function LandingPage() {
       <LandingHeader />
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative bg-white pt-20 pb-24 text-center md:pt-32 md:pb-36 overflow-hidden">
+        <section id="hero" className="relative bg-white pt-20 pb-24 text-center md:pt-32 md:pb-36 overflow-hidden">
           <div className="absolute top-0 left-0 w-64 h-64 bg-blue-50 rounded-full opacity-50 -translate-x-16 -translate-y-16"></div>
           <div className="absolute bottom-0 right-0 w-80 h-80 bg-green-50 rounded-full opacity-50 translate-x-20 translate-y-20"></div>
           <div className="container relative mx-auto px-4">
