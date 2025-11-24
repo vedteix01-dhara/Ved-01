@@ -121,7 +121,7 @@ export function Header() {
                 <NavigationMenuList>
                   {navLinks.map((link) => (
                     <NavigationMenuItem key={link.name}>
-                      <Link href={link.href} passHref>
+                      <Link href={link.href} legacyBehavior passHref>
                         <NavigationMenuLink
                           className={navigationMenuTriggerStyle()}
                         >
