@@ -13,6 +13,7 @@ import { UserNav } from './user-nav';
 import { cn } from '@/lib/utils';
 
 const pathToTitleMap: Record<string, string> = {
+  '/': 'SentinelWatch',
   '/home': 'Home',
   '/organizer/dashboard': 'Organization Dashboard',
   '/employee': 'Employee Dashboard',
@@ -70,7 +71,6 @@ export function Header() {
   const title = getTitleForPath(pathname);
   
   const isPublicRoute = ['/', '/login', '/signup'].includes(pathname);
-  const isOrganizerRoute = pathname.startsWith('/organizer');
 
   // Render authenticated header
   return (
@@ -97,7 +97,7 @@ export function Header() {
         )}
 
         <div className="ml-auto flex items-center gap-2">
-            {isPublicRoute && (
+            {isPublicRoute ? (
                 <>
                     <Link href="/login">
                         <Button variant="ghost">Login</Button>
@@ -106,9 +106,7 @@ export function Header() {
                         <Button>Sign Up</Button>
                     </Link>
                 </>
-            )}
-
-            {!isPublicRoute && (
+            ) : (
               <>
                  <form className="relative ml-auto hidden sm:flex-initial">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -133,10 +131,9 @@ export function Header() {
                         <NotificationPanel />
                     </SheetContent>
                     </Sheet>
+                    <UserNav />
               </>
             )}
-           
-             <UserNav />
         </div>
       </div>
     </header>
