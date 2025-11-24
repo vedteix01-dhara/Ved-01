@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,9 +19,11 @@ import Image from 'next/image';
 import { FeatureCard } from '@/components/landing/feature-card';
 import { LandingFooter } from '@/components/landing/footer';
 import { Header } from '@/components/layout/header';
+import { Accordion } from '@/components/ui/accordion';
 
 const features = [
   {
+    value: 'feature-1',
     icon: <Signal className="h-8 w-8" />,
     title: 'Real-time Status Tracking',
     description:
@@ -29,6 +32,7 @@ const features = [
     href: '/real-time-status',
   },
   {
+    value: 'feature-2',
     icon: <Camera className="h-8 w-8" />,
     title: 'Automatic Screenshots',
     description:
@@ -37,6 +41,7 @@ const features = [
     href: '/automatic-screenshots',
   },
   {
+    value: 'feature-3',
     icon: <AppWindow className="h-8 w-8" />,
     title: 'App & Website Usage',
     description:
@@ -45,6 +50,7 @@ const features = [
     href: '/app-usage',
   },
   {
+    value: 'feature-4',
     icon: <Clock className="h-8 w-8" />,
     title: 'Idle Time Detection',
     description:
@@ -53,6 +59,7 @@ const features = [
     href: '/idle-time-detection',
   },
   {
+    value: 'feature-5',
     icon: <GanttChartSquare className="h-8 w-8" />,
     title: 'Activity Timeline View',
     description:
@@ -61,6 +68,7 @@ const features = [
     href: '/activity-timeline',
   },
   {
+    value: 'feature-6',
     icon: <TrendingUp className="h-8 w-8" />,
     title: 'Productivity Trends',
     description:
@@ -71,21 +79,27 @@ const features = [
 ];
 
 const aboutFeatures = [
-    'Real-time employee monitoring',
-    'Automatic screenshots',
-    'App & website usage tracking',
-    'Idle time alerts',
-    'Activity timeline view',
-    'Productivity analytics',
-]
+  'Real-time employee monitoring',
+  'Automatic screenshots',
+  'App & website usage tracking',
+  'Idle time alerts',
+  'Activity timeline view',
+  'Productivity analytics',
+];
 
 export default function LandingPage() {
+  const [expandedFeature, setExpandedFeature] = useState<string | undefined>(
+    undefined
+  );
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
       <main className="flex-1">
         {/* Hero Section */}
-        <section id="hero" className="relative bg-white pt-20 pb-24 text-center md:pt-32 md:pb-36 overflow-hidden">
+        <section
+          id="hero"
+          className="relative bg-white pt-20 pb-24 text-center md:pt-32 md:pb-36 overflow-hidden"
+        >
           <div className="absolute top-0 left-0 w-64 h-64 bg-blue-50 rounded-full opacity-50 -translate-x-16 -translate-y-16"></div>
           <div className="absolute bottom-0 right-0 w-80 h-80 bg-green-50 rounded-full opacity-50 translate-x-20 translate-y-20"></div>
           <div className="container relative mx-auto px-4">
@@ -105,7 +119,7 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
-        
+
         {/* About Section */}
         <section id="about" className="bg-gray-50/70 py-20 md:py-28">
           <div className="container mx-auto px-4">
@@ -115,10 +129,18 @@ export default function LandingPage() {
                   About Our Platform
                 </h2>
                 <p className="text-lg text-primary font-semibold">
-                  A smart workforce monitoring and productivity management solution.
+                  A smart workforce monitoring and productivity management
+                  solution.
                 </p>
                 <p className="text-gray-600">
-                  SentinelWatch was created to provide organizations with a clear and ethical way to understand workforce productivity. We solve the challenge of remote and hybrid work management by offering transparent tools that help teams stay focused and efficient. Our platform empowers companies to identify bottlenecks, optimize workflows, and support employees, while providing staff with the data they need to self-manage and grow.
+                  SentinelWatch was created to provide organizations with a
+                  clear and ethical way to understand workforce productivity. We
+                  solve the challenge of remote and hybrid work management by
+                  offering transparent tools that help teams stay focused and
+                  efficient. Our platform empowers companies to identify
+                  bottlenecks, optimize workflows, and support employees, while
+                  providing staff with the data they need to self-manage and
+                  grow.
                 </p>
                 <ul className="space-y-3">
                   {aboutFeatures.map((feature, index) => (
@@ -130,8 +152,8 @@ export default function LandingPage() {
                 </ul>
               </div>
               <div>
-                <Image 
-                  src="https://picsum.photos/seed/tech-dashboard/800/600"
+                <Image
+                  src="https://picsum.photos/seed/new-about/800/600"
                   alt="About SentinelWatch Platform"
                   width={800}
                   height={600}
@@ -155,10 +177,17 @@ export default function LandingPage() {
                 helps you build a more productive and secure workplace.
               </p>
             </div>
-            <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <Accordion
+              type="single"
+              collapsible
+              className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+              value={expandedFeature}
+              onValueChange={setExpandedFeature}
+            >
               {features.map((feature) => (
                 <FeatureCard
-                  key={feature.title}
+                  key={feature.value}
+                  value={feature.value}
                   icon={feature.icon}
                   title={feature.title}
                   description={feature.description}
@@ -166,10 +195,9 @@ export default function LandingPage() {
                   href={feature.href}
                 />
               ))}
-            </div>
+            </Accordion>
           </div>
         </section>
-
       </main>
       <LandingFooter />
     </div>
