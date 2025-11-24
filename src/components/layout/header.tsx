@@ -46,6 +46,12 @@ const pathToTitleMap: Record<string, string> = {
   '/admin/teams': 'Team Management',
   '/admin/departments': 'Department Management',
   '/super-admin': 'Super Admin Dashboard',
+  '/real-time-status': 'Real-time Status Tracking',
+  '/automatic-screenshots': 'Automatic Screenshots',
+  '/app-usage': 'App & Website Usage',
+  '/idle-time-detection': 'Idle Time Detection',
+  '/activity-timeline': 'Activity Timeline View',
+  '/productivity-trends': 'Productivity Trends',
 };
 
 function getTitleForPath(path: string): string {
@@ -72,6 +78,12 @@ function getTitleForPath(path: string): string {
 const navLinks = [
   { name: 'About', href: '/#about' },
   { name: 'Features', href: '/#features' },
+  { name: 'Real-time Status', href: '/real-time-status' },
+  { name: 'Automatic Screenshots', href: '/automatic-screenshots' },
+  { name: 'App & Website Usage', href: '/app-usage' },
+  { name: 'Idle Time Detection', href: '/idle-time-detection' },
+  { name: 'Activity Timeline', href: '/activity-timeline' },
+  { name: 'Productivity Trends', href: '/productivity-trends' },
 ];
 
 export function Header() {
@@ -117,7 +129,7 @@ export function Header() {
                 <NavigationMenuList>
                   {navLinks.map((link) => (
                     <NavigationMenuItem key={link.name}>
-                       <Link href={link.href} legacyBehavior passHref>
+                       <Link href={link.href}>
                           <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                               {link.name}
                           </NavigationMenuLink>
