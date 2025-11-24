@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Activity,
@@ -12,6 +13,8 @@ import {
   Building,
   Shield,
   LayoutDashboard,
+  ArrowRight,
+  Zap,
 } from 'lucide-react';
 import {
   Card,
@@ -22,7 +25,8 @@ import {
   CardFooter,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
 
 const featureBoxes = [
   {
@@ -117,6 +121,18 @@ const useUserRole = () => {
 
 export default function HomePage() {
   const userRole = useUserRole();
+  const [showTopUpButton, setShowTopUpButton] = useState(false);
+
+  useEffect(() => {
+    if (userRole === 'organizer') {
+      const timer = setTimeout(() => {
+        setShowTopUpButton(true);
+      }, 25000); // 25 seconds
+
+      // Cleanup the timer if the component unmounts or the role changes
+      return () => clearTimeout(timer);
+    }
+  }, [userRole]);
 
   // In a real app, you would have more robust role checking.
   // Here, we just check if the feature's role array includes the user's role.
@@ -166,6 +182,22 @@ export default function HomePage() {
           </Card>
         ))}
       </div>
+
+      {showTopUpButton && userRole === 'organizer' && (
+        <div className="fixed bottom-6 right-6 z-50">
+           <Button
+            size="lg"
+            className={cn(
+              'shadow-lg transition-opacity duration-500 font-bold',
+              showTopUpButton ? 'opacity-100' : 'opacity-0'
+            )}
+            onClick={() => alert('Top-Up Modal/Page would open here.')}
+          >
+            <Zap className="mr-2 h-5 w-5" />
+            TOP-UP
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
