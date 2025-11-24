@@ -41,6 +41,12 @@ const sharedLinks = [
     { href: '/home', icon: Home, label: 'Home' },
 ];
 
+const organizerLinks = [
+  { href: '/organizer/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { href: '/organizer/teams', icon: Users, label: 'Teams' },
+  { href: '/organizer/management', icon: Building, label: 'Management' },
+];
+
 const employeeLinks = [
   { href: '/employee', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/employee/screenshots', icon: Video, label: 'Screenshots' },
@@ -79,6 +85,7 @@ const superAdminLinks = [
 
 const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string }> = {
   '/home': { links: [], role: 'User' },
+  '/organizer': { links: organizerLinks, role: 'Organizer' },
   '/employee': { links: employeeLinks, role: 'Employee' },
   '/boss': { links: bossLinks, role: 'Boss' },
   '/admin': { links: adminLinks, role: 'Admin' },
@@ -87,6 +94,7 @@ const pathToRoleMap: Record<string, { links: typeof employeeLinks, role: string 
 
 function getRoleConfig(pathname: string) {
     if (pathname.startsWith('/home')) return { links: [], role: 'User' };
+    if (pathname.startsWith('/organizer')) return pathToRoleMap['/organizer'];
     if (pathname.startsWith('/admin/')) return pathToRoleMap['/admin'];
     if (pathname.startsWith('/boss/')) return pathToRoleMap['/boss'];
     if (pathname.startsWith('/employee/')) return pathToRoleMap['/employee'];
@@ -103,7 +111,7 @@ export function AppSidebar() {
         return pathname.startsWith(href);
     }
     // Exact match for dashboards, startsWith for sub-pages
-    if (href === '/boss' || href === '/employee' || href === '/admin' || href === '/super-admin') {
+    if (href === '/boss' || href === '/employee' || href === '/admin' || href === '/super-admin' || href === '/organizer/dashboard') {
       return pathname === href;
     }
     return pathname.startsWith(href) && href !== '/';

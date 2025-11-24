@@ -1,3 +1,4 @@
+
 'use client';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -9,9 +10,11 @@ import { Button } from '../ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { NotificationPanel } from './notification-panel';
 import { UserNav } from './user-nav';
+import { cn } from '@/lib/utils';
 
 const pathToTitleMap: Record<string, string> = {
   '/home': 'Home',
+  '/organizer/dashboard': 'Organization Dashboard',
   '/employee': 'Employee Dashboard',
   '/employee/screenshots': 'My Screenshots',
   '/employee/timeline': 'My Visual Timeline',
@@ -48,6 +51,7 @@ function getTitleForPath(path: string): string {
   if (path.startsWith('/boss/screenshots/')) return 'Screenshot Details';
   if (path.startsWith('/boss/employees/')) return 'Employee Profile';
   if (path.startsWith('/employee/my-team/')) return 'Task Tracker';
+  if (path.startsWith('/organizer')) return 'Organization';
 
   const basePath = '/' + path.split('/')[1];
   if (pathToTitleMap[basePath]) return pathToTitleMap[basePath];
@@ -65,64 +69,75 @@ export function Header() {
   const pathname = usePathname();
   const title = getTitleForPath(pathname);
   
-  const isAuthRoute = !['/', '/login', '/signup'].includes(pathname);
+  const isPublicRoute = ['/', '/login', '/signup'].includes(pathname);
+  const isOrganizerRoute = pathname.startsWith('/organizer');
 
-  if (!isAuthRoute) {
-    // Render public header for landing, login, signup
-    return (
-      <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6">
-        <div className="container mx-auto flex h-full items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
+  // Render authenticated header
+  return (
+    <header className={cn(
+      "sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6",
+      isPublicRoute && "md:px-6 container mx-auto"
+      )}>
+       <div className={cn("flex h-full items-center", isPublicRoute && "w-full justify-between")}>
+        {!isPublicRoute && (
+           <div className="md:hidden">
+            <SidebarTrigger />
+          </div>
+        )}
+
+        {isPublicRoute ? (
+           <Link href="/" className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
               <Shield className="h-5 w-5" />
             </div>
             <span className="font-headline text-xl font-semibold">SentinelWatch</span>
           </Link>
-          <div className="flex items-center gap-2">
-             <Link href="/login">
-                <Button variant="ghost">Login</Button>
-            </Link>
-            <Link href="/signup">
-                <Button>Sign Up</Button>
-            </Link>
-          </div>
-        </div>
-      </header>
-    );
-  }
+        ) : (
+           <h1 className="font-headline text-xl font-semibold md:text-2xl">{title}</h1>
+        )}
 
-  // Render authenticated header
-  return (
-    <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6">
-      <div className="md:hidden">
-        <SidebarTrigger />
-      </div>
-      <h1 className="font-headline text-xl font-semibold md:text-2xl">{title}</h1>
-      <div className="ml-auto flex items-center gap-2">
-        <form className="relative ml-auto hidden sm:flex-initial">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input
-            type="search"
-            placeholder="Search..."
-            className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
-          />
-        </form>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="relative rounded-full">
-              <Bell className="h-5 w-5" />
-              <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-              </span>
-              <span className="sr-only">Toggle notifications</span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent className="w-[400px] sm:w-[540px] p-0">
-            <NotificationPanel />
-          </SheetContent>
-        </Sheet>
-        <UserNav />
+        <div className="ml-auto flex items-center gap-2">
+            {isPublicRoute && (
+                <>
+                    <Link href="/login">
+                        <Button variant="ghost">Login</Button>
+                    </Link>
+                    <Link href="/signup">
+                        <Button>Sign Up</Button>
+                    </Link>
+                </>
+            )}
+
+            {!isPublicRoute && (
+              <>
+                 <form className="relative ml-auto hidden sm:flex-initial">
+                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                        type="search"
+                        placeholder="Search..."
+                        className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
+                    />
+                    </form>
+                    <Sheet>
+                    <SheetTrigger asChild>
+                        <Button variant="ghost" size="icon" className="relative rounded-full">
+                        <Bell className="h-5 w-5" />
+                        <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                        </span>
+                        <span className="sr-only">Toggle notifications</span>
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent className="w-[400px] sm:w-[540px] p-0">
+                        <NotificationPanel />
+                    </SheetContent>
+                    </Sheet>
+              </>
+            )}
+           
+             <UserNav />
+        </div>
       </div>
     </header>
   );
