@@ -10,6 +10,8 @@ import {
   Bell,
   User,
   Cog,
+  Building,
+  Shield,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -17,11 +19,28 @@ import { ArrowRight } from 'lucide-react';
 
 const featureBoxes = [
   {
+    icon: <LayoutDashboard className="h-8 w-8 text-primary" />,
+    title: 'Organizer Dashboard',
+    description: 'Get a high-level overview of your organization.',
+    buttonText: 'Open Dashboard',
+    href: '/organizer/dashboard',
+    roles: ['organizer'],
+  },
+   {
+    icon: <Shield className="h-8 w-8 text-primary" />,
+    title: 'Admin',
+    description: 'Manage users, teams, and policies.',
+    buttonText: 'Open Admin',
+    href: '/admin',
+    roles: ['organizer'],
+  },
+  {
     icon: <Activity className="h-8 w-8 text-primary" />,
     title: 'Activity Monitoring',
     description: 'Track employee activity in real-time.',
     buttonText: 'Open Activity Monitoring',
     href: '/boss/activity-monitoring',
+    roles: ['boss'],
   },
   {
     icon: <Users className="h-8 w-8 text-primary" />,
@@ -29,6 +48,7 @@ const featureBoxes = [
     description: 'Manage team members and roles.',
     buttonText: 'Open Team Management',
     href: '/admin/teams',
+    roles: ['admin', 'organizer'],
   },
   {
     icon: <GanttChartSquare className="h-8 w-8 text-primary" />,
@@ -36,6 +56,7 @@ const featureBoxes = [
     description: 'View daily employee attendance and activity timeline.',
     buttonText: 'Open Visual Timeline',
     href: '/employee/timeline',
+    roles: ['employee', 'boss'],
   },
   {
     icon: <Camera className="h-8 w-8 text-primary" />,
@@ -43,6 +64,7 @@ const featureBoxes = [
     description: 'System captures screenshots when an employee is idle for 10+ minutes.',
     buttonText: 'View Screenshots',
     href: '/employee/screenshots',
+    roles: ['employee', 'boss'],
   },
   {
     icon: <Users className="h-8 w-8 text-primary" />,
@@ -50,6 +72,7 @@ const featureBoxes = [
     description: 'View team members and assigned tasks.',
     buttonText: 'Open My Team',
     href: '/employee/my-team',
+    roles: ['employee'],
   },
   {
     icon: <Bell className="h-8 w-8 text-primary" />,
@@ -57,6 +80,7 @@ const featureBoxes = [
     description: 'See task updates, alerts, and screenshot notifications.',
     buttonText: 'Open Notifications',
     href: '/boss/notifications',
+    roles: ['boss'],
   },
   {
     icon: <User className="h-8 w-8 text-primary" />,
@@ -64,6 +88,7 @@ const featureBoxes = [
     description: 'Personal, financial & other employee details.',
     buttonText: 'Open Profile',
     href: '/employee/profile',
+    roles: ['employee', 'boss', 'admin', 'organizer'],
   },
   {
     icon: <Cog className="h-8 w-8 text-primary" />,
@@ -71,10 +96,24 @@ const featureBoxes = [
     description: 'Update theme, alerts, password, preferences.',
     buttonText: 'Open Settings',
     href: '/employee/settings',
+    roles: ['employee', 'boss', 'admin', 'organizer'],
   },
 ];
 
+// This is a mock role. In a real app, you'd get this from your auth system.
+const useUserRole = () => {
+    // To test different roles, you can change this value
+    // For this case, we will default to 'organizer' to show the new features
+    return 'organizer'; 
+};
+
 export default function HomePage() {
+    const userRole = useUserRole();
+
+    // In a real app, you would have more robust role checking.
+    // Here, we just check if the feature's role array includes the user's role.
+    const accessibleFeatures = featureBoxes.filter(feature => feature.roles.includes(userRole));
+
   return (
     <div className="space-y-6">
       <Card>
@@ -87,7 +126,7 @@ export default function HomePage() {
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {featureBoxes.map((feature, index) => (
+        {accessibleFeatures.map((feature, index) => (
           <Card key={index} className="flex flex-col rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
             <CardHeader className="flex flex-row items-start gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">

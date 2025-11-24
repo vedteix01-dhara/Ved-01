@@ -110,7 +110,7 @@ export function Header() {
                     </Link>
                 </>
             ) : (
-              <>
+              <div className="flex items-center gap-2">
                  <form className="relative ml-auto hidden sm:flex-initial">
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
@@ -135,7 +135,7 @@ export function Header() {
                     </SheetContent>
                     </Sheet>
                     <UserNav />
-              </>
+              </div>
             )}
         </div>
       </div>

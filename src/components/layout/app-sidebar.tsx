@@ -43,9 +43,7 @@ const sharedLinks = [
 
 const organizerLinks = [
   { href: '/organizer/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/admin', icon: Shield, label: 'Admin' },
-  { href: '/organizer/teams', icon: Users, label: 'Teams' },
-  { href: '/organizer/management', icon: Building, label: 'Management' },
+  { href: '/admin', icon: Shield, label: 'Admin Section' },
 ];
 
 const employeeLinks = [
@@ -53,8 +51,6 @@ const employeeLinks = [
   { href: '/employee/screenshots', icon: Video, label: 'Screenshots' },
   { href: '/employee/timeline', icon: GanttChartSquare, label: 'Visual Timeline' },
   { href: '/employee/my-team', icon: Users, label: 'My Team' },
-  { href: '/employee/profile', icon: User, label: 'Profile' },
-  { href: '/employee/settings', icon: Cog, label: 'Settings' },
 ];
 
 const bossLinks = [
@@ -84,14 +80,24 @@ const superAdminLinks = [
   { href: '#', icon: Cog, label: 'Global Settings' },
 ];
 
+const profileLinks = [
+    { href: '/employee/profile', icon: User, label: 'Profile' },
+    { href: '/employee/settings', icon: Cog, label: 'Settings' },
+]
+
 function getRoleConfig(pathname: string) {
-    if (pathname.startsWith('/home')) return { links: [], role: 'User' };
     if (pathname.startsWith('/organizer')) return { links: organizerLinks, role: 'Organizer' };
     if (pathname.startsWith('/admin')) return { links: adminLinks, role: 'Admin' };
     if (pathname.startsWith('/boss')) return { links: bossLinks, role: 'Boss' };
     if (pathname.startsWith('/employee')) return { links: employeeLinks, role: 'Employee' };
     if (pathname.startsWith('/super-admin')) return { links: superAdminLinks, role: 'Super Admin' };
+    if (pathname.startsWith('/home')) {
+        // This can be a shared page, so we can decide what to show.
+        // For now, let's assume it detects the organizer role for demonstration
+        return { links: organizerLinks, role: 'Organizer' };
+    }
     
+    // Fallback for root or unrecognized paths
     const basePath = '/' + (pathname.split('/')[1] || '');
      switch (basePath) {
         case '/organizer': return { links: organizerLinks, role: 'Organizer' };
@@ -99,6 +105,7 @@ function getRoleConfig(pathname: string) {
         case '/boss': return { links: bossLinks, role: 'Boss' };
         case '/employee': return { links: employeeLinks, role: 'Employee' };
         case '/super-admin': return { links: superAdminLinks, role: 'Super Admin' };
+        case '/home': return { links: [], role: 'User' }; // Default role for home
         default: return { links: [], role: 'User' };
     }
 }
@@ -108,11 +115,11 @@ export function AppSidebar() {
   const { links, role } = getRoleConfig(pathname);
 
   const isActive = (href: string) => {
-     if (href === '/home' || href === '/admin') {
-        return pathname.startsWith(href);
+    if (href === '/home' || href === '/admin') {
+      return pathname === href;
     }
     // Exact match for dashboards, startsWith for sub-pages
-    if (href === '/boss' || href === '/employee' || href === '/super-admin' || href === '/organizer/dashboard') {
+    if (href === '/boss' || href === '/employee' || href === '/super-admin' || href.endsWith('dashboard')) {
       return pathname === href;
     }
     return pathname.startsWith(href) && href !== '/';
@@ -141,7 +148,6 @@ export function AppSidebar() {
         <SidebarMenu>
           {allLinks.map((link) => (
             <React.Fragment key={link.href}>
-             {link.href === '/employee' && <SidebarSeparator className="my-2" />}
             <SidebarMenuItem>
               <Link href={link.href}>
                 <SidebarMenuButton
@@ -155,6 +161,20 @@ export function AppSidebar() {
             </SidebarMenuItem>
             </React.Fragment>
           ))}
+            <SidebarSeparator className="my-2" />
+            {profileLinks.map(link => (
+                <SidebarMenuItem key={link.href}>
+                    <Link href={link.href}>
+                        <SidebarMenuButton
+                            isActive={isActive(link.href)}
+                            tooltip={link.label}
+                        >
+                            <link.icon />
+                            <span>{link.label}</span>
+                        </SidebarMenuButton>
+                    </Link>
+                </SidebarMenuItem>
+            ))}
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
