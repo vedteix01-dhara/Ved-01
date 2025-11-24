@@ -1,3 +1,4 @@
+
 'use client';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -120,7 +121,7 @@ export function Header() {
                 <NavigationMenuList>
                   {navLinks.map((link) => (
                     <NavigationMenuItem key={link.name}>
-                      <Link href={link.href} legacyBehavior passHref>
+                      <Link href={link.href} passHref>
                         <NavigationMenuLink
                           className={navigationMenuTriggerStyle()}
                         >
