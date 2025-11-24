@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -12,8 +11,16 @@ import {
   Cog,
   Building,
   Shield,
+  LayoutDashboard,
 } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
@@ -26,7 +33,7 @@ const featureBoxes = [
     href: '/organizer/dashboard',
     roles: ['organizer'],
   },
-   {
+  {
     icon: <Shield className="h-8 w-8 text-primary" />,
     title: 'Admin',
     description: 'Manage users, teams, and policies.',
@@ -61,7 +68,8 @@ const featureBoxes = [
   {
     icon: <Camera className="h-8 w-8 text-primary" />,
     title: 'Auto Screenshot',
-    description: 'System captures screenshots when an employee is idle for 10+ minutes.',
+    description:
+      'System captures screenshots when an employee is idle for 10+ minutes.',
     buttonText: 'View Screenshots',
     href: '/employee/screenshots',
     roles: ['employee', 'boss'],
@@ -102,39 +110,49 @@ const featureBoxes = [
 
 // This is a mock role. In a real app, you'd get this from your auth system.
 const useUserRole = () => {
-    // To test different roles, you can change this value
-    // For this case, we will default to 'organizer' to show the new features
-    return 'organizer'; 
+  // To test different roles, you can change this value
+  // For this case, we will default to 'organizer' to show the new features
+  return 'organizer';
 };
 
 export default function HomePage() {
-    const userRole = useUserRole();
+  const userRole = useUserRole();
 
-    // In a real app, you would have more robust role checking.
-    // Here, we just check if the feature's role array includes the user's role.
-    const accessibleFeatures = featureBoxes.filter(feature => feature.roles.includes(userRole));
+  // In a real app, you would have more robust role checking.
+  // Here, we just check if the feature's role array includes the user's role.
+  const accessibleFeatures = featureBoxes.filter((feature) =>
+    feature.roles.includes(userRole)
+  );
 
   return (
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-3xl font-bold">Welcome to SentinelWatch</CardTitle>
+          <CardTitle className="text-3xl font-bold">
+            Welcome to SentinelWatch
+          </CardTitle>
           <CardDescription>
-            Your central hub for monitoring, management, and productivity. Select a feature below to get started.
+            Your central hub for monitoring, management, and productivity.
+            Select a feature below to get started.
           </CardDescription>
         </CardHeader>
       </Card>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {accessibleFeatures.map((feature, index) => (
-          <Card key={index} className="flex flex-col rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
+          <Card
+            key={index}
+            className="flex flex-col rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300"
+          >
             <CardHeader className="flex flex-row items-start gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
                 {feature.icon}
               </div>
               <div>
                 <CardTitle className="text-xl">{feature.title}</CardTitle>
-                <CardDescription className="mt-1 h-10">{feature.description}</CardDescription>
+                <CardDescription className="mt-1 h-10">
+                  {feature.description}
+                </CardDescription>
               </div>
             </CardHeader>
             <CardFooter className="mt-auto">
