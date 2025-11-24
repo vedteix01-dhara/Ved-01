@@ -129,13 +129,12 @@ export default function HomePage() {
     if (userRole === 'organizer') {
       const buttonTimer = setTimeout(() => {
         setShowTopUpButton(true);
-      }, 25000); // 25 seconds for the button, as previously implemented
+      }, 25000);
 
       const modalTimer = setTimeout(() => {
         setShowTopUpModal(true);
-      }, 15000); // 15 seconds for the modal
+      }, 10000); // Changed to 10 seconds
 
-      // Cleanup the timers if the component unmounts or the role changes
       return () => {
         clearTimeout(buttonTimer);
         clearTimeout(modalTimer);
@@ -149,7 +148,13 @@ export default function HomePage() {
 
   return (
     <div className="space-y-6">
-      {userRole === 'organizer' && <TopUpModal isOpen={showTopUpModal} onOpenChange={setShowTopUpModal} />}
+      {userRole === 'organizer' && (
+        <TopUpModal 
+          isOpen={showTopUpModal} 
+          onOpenChange={setShowTopUpModal} 
+          isForced={true}
+        />
+      )}
       <Card>
         <CardHeader>
           <CardTitle className="text-3xl font-bold">
