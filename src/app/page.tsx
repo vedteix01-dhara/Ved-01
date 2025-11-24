@@ -24,7 +24,7 @@ const features = [
     icon: <Signal className="h-8 w-8" />,
     title: 'Real-time Status Tracking',
     description:
-      'Monitor employee status in real-time to see who is active, idle, or offline.',
+      'Instantly see who is active, idle, or offline. This helps managers understand team availability and engagement at a glance, ensuring resources are allocated effectively.',
     color: 'bg-blue-100 text-blue-700',
     href: '/real-time-status',
   },
@@ -32,7 +32,7 @@ const features = [
     icon: <Camera className="h-8 w-8" />,
     title: 'Automatic Screenshots',
     description:
-      'Capture screenshots at set intervals to ensure compliance and productivity.',
+      'Capture screenshots at customizable intervals to maintain compliance and ensure work is on track. This feature provides a clear, visual record of activity, promoting transparency for both employees and managers.',
     color: 'bg-green-100 text-green-700',
     href: '/automatic-screenshots',
   },
@@ -40,7 +40,7 @@ const features = [
     icon: <AppWindow className="h-8 w-8" />,
     title: 'App & Website Usage',
     description:
-      'Track application and website usage to categorize productive and unproductive time.',
+      'Track which applications and websites employees use during work hours. This data helps identify productivity patterns and ensures that company time is used effectively.',
     color: 'bg-purple-100 text-purple-700',
     href: '/app-usage',
   },
@@ -48,7 +48,7 @@ const features = [
     icon: <Clock className="h-8 w-8" />,
     title: 'Idle Time Detection',
     description:
-      'Get alerts when employees are inactive for longer than the configured threshold.',
+      'Receive automatic alerts when an employee is inactive for a configurable period. This helps managers address potential disengagement and supports employees in maintaining focus.',
     color: 'bg-rose-100 text-rose-700',
     href: '/idle-time-detection',
   },
@@ -56,7 +56,7 @@ const features = [
     icon: <GanttChartSquare className="h-8 w-8" />,
     title: 'Activity Timeline View',
     description:
-      'Visualize an entire workday with a detailed timeline of events and screenshots.',
+      "Visualize an employee's entire workday with a detailed, chronological timeline. This provides a clear overview of active periods, breaks, and idle time, making performance reviews more objective.",
     color: 'bg-amber-100 text-amber-700',
     href: '/activity-timeline',
   },
@@ -64,7 +64,7 @@ const features = [
     icon: <TrendingUp className="h-8 w-8" />,
     title: 'Productivity Trends',
     description:
-      'Analyze productivity trends to optimize workflows and employee well-being.',
+      'Analyze historical data to identify productivity trends across teams and individuals. These insights empower organizers to make informed decisions for workflow optimization and team well-being.',
     color: 'bg-indigo-100 text-indigo-700',
     href: '/productivity-trends',
   },
@@ -131,7 +131,7 @@ export default function LandingPage() {
               </div>
               <div>
                 <Image 
-                  src="https://picsum.photos/seed/analytics-dashboard/800/600"
+                  src="https://picsum.photos/seed/tech-dashboard/800/600"
                   alt="About SentinelWatch Platform"
                   width={800}
                   height={600}
