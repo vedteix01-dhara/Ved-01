@@ -1,7 +1,9 @@
+
 import type { Metadata } from 'next';
 import { Inter, Poppins } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { SubscriptionProvider } from '@/context/SubscriptionContext';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const poppins = Poppins({
@@ -23,7 +25,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${poppins.variable} font-body antialiased`}>
-        {children}
+        <SubscriptionProvider>
+          {children}
+        </SubscriptionProvider>
         <Toaster />
       </body>
     </html>

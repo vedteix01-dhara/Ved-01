@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -10,7 +11,6 @@ import {
   Bell,
   User,
   Cog,
-  Building,
   Shield,
   LayoutDashboard,
   ArrowRight,
@@ -27,6 +27,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { TopUpModal } from '@/components/organizer/top-up-modal';
+import { useSubscription } from '@/context/SubscriptionContext';
 
 
 const featureBoxes = [
@@ -124,23 +125,28 @@ export default function HomePage() {
   const userRole = useUserRole();
   const [showTopUpButton, setShowTopUpButton] = useState(false);
   const [showTopUpModal, setShowTopUpModal] = useState(false);
+  const { isSubscribed } = useSubscription();
 
   useEffect(() => {
-    if (userRole === 'organizer') {
+    if (userRole === 'organizer' && !isSubscribed) {
       const buttonTimer = setTimeout(() => {
         setShowTopUpButton(true);
-      }, 25000);
+      }, 25000); // This timer is longer, kept for the floating button example
 
       const modalTimer = setTimeout(() => {
         setShowTopUpModal(true);
-      }, 10000); // Changed to 10 seconds
+      }, 10000); // 10 seconds
 
       return () => {
         clearTimeout(buttonTimer);
         clearTimeout(modalTimer);
-      }
+      };
+    } else {
+      // If user is subscribed or not an organizer, ensure modal is hidden
+      setShowTopUpModal(false);
+      setShowTopUpButton(false);
     }
-  }, [userRole]);
+  }, [userRole, isSubscribed]);
 
   const accessibleFeatures = featureBoxes.filter((feature) =>
     feature.roles.includes(userRole)
@@ -149,10 +155,10 @@ export default function HomePage() {
   return (
     <div className="space-y-6">
       {userRole === 'organizer' && (
-        <TopUpModal 
-          isOpen={showTopUpModal} 
-          onOpenChange={setShowTopUpModal} 
-          isForced={true}
+        <TopUpModal
+          isOpen={showTopUpModal}
+          onOpenChange={setShowTopUpModal}
+          isForced={!isSubscribed}
         />
       )}
       <Card>
@@ -196,9 +202,9 @@ export default function HomePage() {
         ))}
       </div>
 
-      {showTopUpButton && userRole === 'organizer' && (
+      {showTopUpButton && userRole === 'organizer' && !isSubscribed && (
         <div className="fixed bottom-6 right-6 z-50">
-           <Button
+          <Button
             size="lg"
             className={cn(
               'shadow-lg transition-opacity duration-500 font-bold',

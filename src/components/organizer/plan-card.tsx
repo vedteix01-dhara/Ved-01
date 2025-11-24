@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -11,25 +12,17 @@ import {
 } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
 
 export type Plan = {
+  id: string;
   price: string;
   duration: string;
   buttonText: string;
   isFeatured?: boolean;
+  onSelect?: () => void;
 };
 
-export function PlanCard({ price, duration, buttonText, isFeatured }: Plan) {
-  const { toast } = useToast();
-
-  const handleBuyClick = () => {
-    toast({
-      title: 'Plan Selected',
-      description: `You have selected the ${duration} plan.`,
-    });
-  };
-
+export function PlanCard({ price, duration, buttonText, isFeatured, onSelect }: Plan) {
   return (
     <Card
       className={cn(
@@ -68,7 +61,7 @@ export function PlanCard({ price, duration, buttonText, isFeatured }: Plan) {
         <Button
           className="w-full"
           variant={isFeatured ? 'default' : 'outline'}
-          onClick={handleBuyClick}
+          onClick={onSelect}
         >
           {buttonText}
         </Button>
