@@ -1,4 +1,3 @@
-
 'use client';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -11,6 +10,13 @@ import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { NotificationPanel } from './notification-panel';
 import { UserNav } from './user-nav';
 import { cn } from '@/lib/utils';
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  navigationMenuTriggerStyle,
+} from '@/components/ui/navigation-menu';
 
 const pathToTitleMap: Record<string, string> = {
   '/': 'SentinelWatch',
@@ -45,7 +51,7 @@ function getTitleForPath(path: string): string {
   if (pathToTitleMap[path]) {
     return pathToTitleMap[path];
   }
-  
+
   if (path.startsWith('/admin/teams/')) return 'Team Details';
   if (path.startsWith('/admin/')) {
     const section = path.split('/')[2];
@@ -63,80 +69,109 @@ function getTitleForPath(path: string): string {
 }
 
 const navLinks = [
-  { name: 'Features', href: '#features' },
-  { name: 'Pricing', href: '#' },
-  { name: 'Contact', href: '#' },
+  { name: 'Real-time Status', href: '/real-time-status' },
+  { name: 'Automatic Screenshots', href: '/automatic-screenshots' },
+  { name: 'App & Website Usage', href: '/app-usage' },
+  { name: 'Idle Time Detection', href: '/idle-time-detection' },
+  { name: 'Activity Timeline', href: '/activity-timeline' },
+  { name: 'Productivity Trends', href: '/productivity-trends' },
 ];
 
 export function Header() {
   const pathname = usePathname();
   const title = getTitleForPath(pathname);
-  
-  const isPublicRoute = ['/', '/login', '/signup'].includes(pathname);
+
+  const isPublicRoute = ['/', '/login', '/signup', '/real-time-status', '/automatic-screenshots', '/app-usage', '/idle-time-detection', '/activity-timeline', '/productivity-trends'].includes(pathname);
   const isAuthenticatedRoute = !isPublicRoute;
 
   return (
-    <header className={cn(
-      "sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6",
-      isPublicRoute && "container mx-auto"
-      )}>
-       <div className="flex h-full w-full items-center justify-between">
-        <div className="flex items-center gap-2">
-            {isAuthenticatedRoute && (
+    <header
+      className={cn(
+        'sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6',
+        isPublicRoute && 'container mx-auto'
+      )}
+    >
+      <div className="flex h-full w-full items-center">
+        <div className="flex items-center gap-4">
+          {isAuthenticatedRoute && (
             <div className="md:hidden">
-                <SidebarTrigger />
+              <SidebarTrigger />
             </div>
-            )}
-            {isPublicRoute ? (
+          )}
+          {isPublicRoute ? (
             <Link href="/" className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <Shield className="h-5 w-5" />
-                </div>
-                <span className="font-headline text-xl font-semibold">SentinelWatch</span>
-            </Link>
-            ) : (
-            <h1 className="font-headline text-xl font-semibold md:text-2xl">{title}</h1>
-            )}
-        </div>
-
-        <div className="flex items-center gap-2">
-            {isPublicRoute ? (
-                <>
-                    <Link href="/login">
-                        <Button variant="ghost">Login</Button>
-                    </Link>
-                    <Link href="/signup">
-                        <Button>Sign Up</Button>
-                    </Link>
-                </>
-            ) : (
-              <div className="flex items-center gap-2">
-                 <form className="relative ml-auto hidden sm:flex-initial">
-                    <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                    <Input
-                        type="search"
-                        placeholder="Search..."
-                        className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
-                    />
-                    </form>
-                    <Sheet>
-                    <SheetTrigger asChild>
-                        <Button variant="ghost" size="icon" className="relative rounded-full">
-                        <Bell className="h-5 w-5" />
-                        <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                        </span>
-                        <span className="sr-only">Toggle notifications</span>
-                        </Button>
-                    </SheetTrigger>
-                    <SheetContent className="w-[400px] sm:w-[540px] p-0">
-                        <NotificationPanel />
-                    </SheetContent>
-                    </Sheet>
-                    <UserNav />
               </div>
-            )}
+              <span className="font-headline text-xl font-semibold">
+                SentinelWatch
+              </span>
+            </Link>
+          ) : (
+            <h1 className="font-headline text-xl font-semibold md:text-2xl">
+              {title}
+            </h1>
+          )}
+        </div>
+        <div className="flex flex-1 items-center justify-end gap-4">
+          {isPublicRoute ? (
+            <>
+              <NavigationMenu className="hidden md:flex">
+                <NavigationMenuList>
+                  {navLinks.map((link) => (
+                    <NavigationMenuItem key={link.name}>
+                      <Link href={link.href} legacyBehavior passHref>
+                        <NavigationMenuLink
+                          className={navigationMenuTriggerStyle()}
+                        >
+                          {link.name}
+                        </NavigationMenuLink>
+                      </Link>
+                    </NavigationMenuItem>
+                  ))}
+                </NavigationMenuList>
+              </NavigationMenu>
+              <div className="flex items-center gap-2">
+                <Link href="/login">
+                  <Button variant="ghost">Login</Button>
+                </Link>
+                <Link href="/signup">
+                  <Button>Sign Up</Button>
+                </Link>
+              </div>
+            </>
+          ) : (
+            <div className="flex items-center gap-2">
+              <form className="relative ml-auto hidden sm:flex-initial">
+                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input
+                  type="search"
+                  placeholder="Search..."
+                  className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
+                />
+              </form>
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="relative rounded-full"
+                  >
+                    <Bell className="h-5 w-5" />
+                    <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                    <span className="sr-only">Toggle notifications</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent className="w-[400px] sm:w-[540px] p-0">
+                  <NotificationPanel />
+                </SheetContent>
+              </Sheet>
+              <UserNav />
+            </div>
+          )}
         </div>
       </div>
     </header>
