@@ -78,7 +78,7 @@ export function Header() {
   const pathname = usePathname();
   const title = getTitleForPath(pathname);
 
-  const isPublicRoute = ['/', '/login', '/signup'].includes(pathname) || pathname.startsWith('/#');
+  const isPublicRoute = ['/', '/login', '/signup'].includes(pathname) || pathname.startsWith('/#') || pathname.startsWith('/real-time-status') || pathname.startsWith('/automatic-screenshots') || pathname.startsWith('/app-usage') || pathname.startsWith('/idle-time-detection') || pathname.startsWith('/activity-timeline') || pathname.startsWith('/productivity-trends');
   const isAuthenticatedRoute = !isPublicRoute;
 
   return (
