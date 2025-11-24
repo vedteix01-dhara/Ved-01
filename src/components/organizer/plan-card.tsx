@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export type Plan = {
   price: string;
@@ -20,6 +21,15 @@ export type Plan = {
 };
 
 export function PlanCard({ price, duration, buttonText, isFeatured }: Plan) {
+  const { toast } = useToast();
+
+  const handleBuyClick = () => {
+    toast({
+      title: 'Plan Selected',
+      description: `You have selected the ${duration} plan.`,
+    });
+  };
+
   return (
     <Card
       className={cn(
@@ -58,6 +68,7 @@ export function PlanCard({ price, duration, buttonText, isFeatured }: Plan) {
         <Button
           className="w-full"
           variant={isFeatured ? 'default' : 'outline'}
+          onClick={handleBuyClick}
         >
           {buttonText}
         </Button>
