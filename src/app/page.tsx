@@ -131,12 +131,12 @@ export default function LandingPage() {
               </div>
               <div>
                 <Image 
-                  src="https://picsum.photos/seed/about-us/800/600"
+                  src="https://picsum.photos/seed/platform-overview/800/600"
                   alt="About SentinelWatch Platform"
                   width={800}
                   height={600}
                   className="rounded-lg shadow-lg"
-                  data-ai-hint="team collaboration dashboard"
+                  data-ai-hint="platform overview"
                 />
               </div>
             </div>
