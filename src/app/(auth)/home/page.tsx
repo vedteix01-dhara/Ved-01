@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { TopUpModal } from '@/components/organizer/top-up-modal';
 
 
 const featureBoxes = [
@@ -39,7 +40,7 @@ const featureBoxes = [
   },
   {
     icon: <Shield className="h-8 w-8 text-primary" />,
-    title: 'Admin',
+    title: 'Admin Section',
     description: 'Manage users, teams, and policies.',
     buttonText: 'Open Admin',
     href: '/admin',
@@ -122,26 +123,33 @@ const useUserRole = () => {
 export default function HomePage() {
   const userRole = useUserRole();
   const [showTopUpButton, setShowTopUpButton] = useState(false);
+  const [showTopUpModal, setShowTopUpModal] = useState(false);
 
   useEffect(() => {
     if (userRole === 'organizer') {
-      const timer = setTimeout(() => {
+      const buttonTimer = setTimeout(() => {
         setShowTopUpButton(true);
-      }, 25000); // 25 seconds
+      }, 25000); // 25 seconds for the button, as previously implemented
 
-      // Cleanup the timer if the component unmounts or the role changes
-      return () => clearTimeout(timer);
+      const modalTimer = setTimeout(() => {
+        setShowTopUpModal(true);
+      }, 15000); // 15 seconds for the modal
+
+      // Cleanup the timers if the component unmounts or the role changes
+      return () => {
+        clearTimeout(buttonTimer);
+        clearTimeout(modalTimer);
+      }
     }
   }, [userRole]);
 
-  // In a real app, you would have more robust role checking.
-  // Here, we just check if the feature's role array includes the user's role.
   const accessibleFeatures = featureBoxes.filter((feature) =>
     feature.roles.includes(userRole)
   );
 
   return (
     <div className="space-y-6">
+      {userRole === 'organizer' && <TopUpModal isOpen={showTopUpModal} onOpenChange={setShowTopUpModal} />}
       <Card>
         <CardHeader>
           <CardTitle className="text-3xl font-bold">
@@ -191,7 +199,7 @@ export default function HomePage() {
               'shadow-lg transition-opacity duration-500 font-bold',
               showTopUpButton ? 'opacity-100' : 'opacity-0'
             )}
-            onClick={() => alert('Top-Up Modal/Page would open here.')}
+            onClick={() => setShowTopUpModal(true)}
           >
             <Zap className="mr-2 h-5 w-5" />
             TOP-UP
