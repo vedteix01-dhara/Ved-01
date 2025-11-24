@@ -33,7 +33,7 @@ const demoCredentials = {
   organizer: {
     email: 'organizer_demo',
     password: 'org@123',
-    redirect: '/admin',
+    redirect: '/home',
   },
 };
 
