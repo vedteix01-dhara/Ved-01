@@ -18,8 +18,8 @@ import {
   FileText,
 } from 'lucide-react';
 import { FeatureCard } from '@/components/landing/feature-card';
-import { LandingHeader } from '@/components/landing/header';
 import { LandingFooter } from '@/components/landing/footer';
+import { Header } from '@/components/layout/header';
 
 const features = [
   {
@@ -102,7 +102,7 @@ const autoScreenshotFeatures = [
 export default function LandingPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      <LandingHeader />
+      <Header />
       <main className="flex-1">
         {/* Hero Section */}
         <section id="hero" className="relative bg-white pt-20 pb-24 text-center md:pt-32 md:pb-36 overflow-hidden">

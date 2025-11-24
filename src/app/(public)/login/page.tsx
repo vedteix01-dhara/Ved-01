@@ -15,7 +15,6 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LoginForm } from '@/components/auth/login-form';
 import { Separator } from '@/components/ui/separator';
-import { Button } from '@/components/ui/button';
 
 type Role = 'employee' | 'boss' | 'organizer';
 

@@ -1,7 +1,7 @@
-
 'use client';
 import { usePathname } from 'next/navigation';
-import { Bell, Search } from 'lucide-react';
+import Link from 'next/link';
+import { Bell, Search, Shield } from 'lucide-react';
 
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Input } from '../ui/input';
@@ -36,46 +36,62 @@ const pathToTitleMap: Record<string, string> = {
 };
 
 function getTitleForPath(path: string): string {
-  // First, check for exact matches
   if (pathToTitleMap[path]) {
     return pathToTitleMap[path];
   }
   
-  if (path.startsWith('/admin/teams/')) {
-    return 'Team Details';
-  }
-
+  if (path.startsWith('/admin/teams/')) return 'Team Details';
   if (path.startsWith('/admin/')) {
     const section = path.split('/')[2];
     return `Admin | ${section.charAt(0).toUpperCase() + section.slice(1)}`;
   }
-  
-  if (path.startsWith('/boss/screenshots/')) {
-    return 'Screenshot Details';
-  }
+  if (path.startsWith('/boss/screenshots/')) return 'Screenshot Details';
+  if (path.startsWith('/boss/employees/')) return 'Employee Profile';
+  if (path.startsWith('/employee/my-team/')) return 'Task Tracker';
 
-  if (path.startsWith('/boss/employees/')) {
-    return 'Employee Profile';
-  }
-
-  if (path.startsWith('/employee/my-team/')) {
-    return 'Task Tracker';
-  }
-
-  // Then, check for base paths
   const basePath = '/' + path.split('/')[1];
-  if (pathToTitleMap[basePath]) {
-    return pathToTitleMap[basePath];
-  }
+  if (pathToTitleMap[basePath]) return pathToTitleMap[basePath];
 
-  // Fallback title
   return 'Dashboard';
 }
+
+const navLinks = [
+  { name: 'Features', href: '#features' },
+  { name: 'Pricing', href: '#' },
+  { name: 'Contact', href: '#' },
+];
 
 export function Header() {
   const pathname = usePathname();
   const title = getTitleForPath(pathname);
+  
+  const isAuthRoute = !['/', '/login', '/signup'].includes(pathname);
 
+  if (!isAuthRoute) {
+    // Render public header for landing, login, signup
+    return (
+      <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6">
+        <div className="container mx-auto flex h-full items-center justify-between">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+              <Shield className="h-5 w-5" />
+            </div>
+            <span className="font-headline text-xl font-semibold">SentinelWatch</span>
+          </Link>
+          <div className="flex items-center gap-2">
+             <Link href="/login">
+                <Button variant="ghost">Login</Button>
+            </Link>
+            <Link href="/signup">
+                <Button>Sign Up</Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+  // Render authenticated header
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6">
       <div className="md:hidden">
