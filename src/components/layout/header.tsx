@@ -16,6 +16,8 @@ const pathToTitleMap: Record<string, string> = {
   '/': 'SentinelWatch',
   '/home': 'Home',
   '/organizer/dashboard': 'Organization Dashboard',
+  '/organizer/teams': 'Teams',
+  '/organizer/management': 'Management',
   '/employee': 'Employee Dashboard',
   '/employee/screenshots': 'My Screenshots',
   '/employee/timeline': 'My Visual Timeline',
@@ -71,32 +73,33 @@ export function Header() {
   const title = getTitleForPath(pathname);
   
   const isPublicRoute = ['/', '/login', '/signup'].includes(pathname);
+  const isAuthenticatedRoute = !isPublicRoute;
 
-  // Render authenticated header
   return (
     <header className={cn(
       "sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6",
-      isPublicRoute && "md:px-6 container mx-auto"
+      isPublicRoute && "container mx-auto"
       )}>
-       <div className={cn("flex h-full items-center", isPublicRoute && "w-full justify-between")}>
-        {!isPublicRoute && (
-           <div className="md:hidden">
-            <SidebarTrigger />
-          </div>
-        )}
-
-        {isPublicRoute ? (
-           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Shield className="h-5 w-5" />
+       <div className="flex h-full w-full items-center justify-between">
+        <div className="flex items-center gap-2">
+            {isAuthenticatedRoute && (
+            <div className="md:hidden">
+                <SidebarTrigger />
             </div>
-            <span className="font-headline text-xl font-semibold">SentinelWatch</span>
-          </Link>
-        ) : (
-           <h1 className="font-headline text-xl font-semibold md:text-2xl">{title}</h1>
-        )}
+            )}
+            {isPublicRoute ? (
+            <Link href="/" className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <Shield className="h-5 w-5" />
+                </div>
+                <span className="font-headline text-xl font-semibold">SentinelWatch</span>
+            </Link>
+            ) : (
+            <h1 className="font-headline text-xl font-semibold md:text-2xl">{title}</h1>
+            )}
+        </div>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center gap-2">
             {isPublicRoute ? (
                 <>
                     <Link href="/login">
