@@ -153,7 +153,7 @@ export default function LandingPage() {
               </div>
               <div>
                 <Image
-                  src="https://picsum.photos/seed/platform/800/600"
+                  src="https://picsum.photos/seed/tech-abstract/800/600"
                   alt="About SentinelWatch Platform"
                   width={800}
                   height={600}
@@ -177,12 +177,8 @@ export default function LandingPage() {
                 helps you build a more productive and secure workplace.
               </p>
             </div>
-            <Accordion
-              type="single"
-              collapsible
+            <div
               className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-              value={expandedFeature}
-              onValueChange={setExpandedFeature}
             >
               {features.map((feature) => (
                 <FeatureCard
@@ -195,7 +191,7 @@ export default function LandingPage() {
                   href={feature.href}
                 />
               ))}
-            </Accordion>
+            </div>
           </div>
         </section>
       </main>
