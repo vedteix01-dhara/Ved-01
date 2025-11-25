@@ -2,7 +2,7 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Bell, Search, Shield } from 'lucide-react';
+import { Bell, Menu, Search, Shield } from 'lucide-react';
 
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Input } from '../ui/input';
@@ -18,6 +18,7 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
+import { Separator } from '../ui/separator';
 
 const pathToTitleMap: Record<string, string> = {
   '/': 'SentinelWatch',
@@ -90,17 +91,29 @@ export function Header() {
   const pathname = usePathname();
   const title = getTitleForPath(pathname);
 
-  const isPublicRoute = ['/', '/login', '/signup'].includes(pathname) || pathname.startsWith('/#') || pathname.startsWith('/real-time-status') || pathname.startsWith('/automatic-screenshots') || pathname.startsWith('/app-usage') || pathname.startsWith('/idle-time-detection') || pathname.startsWith('/activity-timeline') || pathname.startsWith('/productivity-trends');
+  const isPublicRoute =
+    ['/', '/login', '/signup'].includes(pathname) ||
+    pathname.startsWith('/#') ||
+    [
+      '/real-time-status',
+      '/automatic-screenshots',
+      '/app-usage',
+      '/idle-time-detection',
+      '/activity-timeline',
+      '/productivity-trends',
+    ].includes(pathname);
+
   const isAuthenticatedRoute = !isPublicRoute;
 
   return (
     <header
       className={cn(
-        'sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background/95 px-4 backdrop-blur-sm md:px-6',
-        isPublicRoute && 'container mx-auto'
+        'sticky top-0 z-30 flex flex-col border-b bg-background/95 backdrop-blur-sm',
+        isPublicRoute ? 'container mx-auto' : 'px-4 md:px-6'
       )}
     >
-      <div className="flex h-full w-full items-center">
+      {/* Top Row */}
+      <div className="flex h-16 items-center gap-4">
         <div className="flex items-center gap-4">
           {isAuthenticatedRoute && (
             <div className="md:hidden">
@@ -122,41 +135,23 @@ export function Header() {
             </h1>
           )}
         </div>
-        <div className="flex flex-1 items-center justify-end gap-4">
-          {isPublicRoute ? (
+
+        {/* Center Search */}
+        <div className="flex-1 px-4">
+          <form className="relative mx-auto max-w-xl">
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input
+              type="search"
+              placeholder="Search..."
+              className="w-full pl-8"
+            />
+          </form>
+        </div>
+
+        {/* Right Actions */}
+        <div className="flex items-center gap-2">
+          {isAuthenticatedRoute ? (
             <>
-              <NavigationMenu className="hidden md:flex">
-                <NavigationMenuList>
-                  {navLinks.map((link) => (
-                    <NavigationMenuItem key={link.name}>
-                       <NavigationMenuLink asChild>
-                          <Link href={link.href} className={navigationMenuTriggerStyle()}>
-                              {link.name}
-                          </Link>
-                      </NavigationMenuLink>
-                    </NavigationMenuItem>
-                  ))}
-                </NavigationMenuList>
-              </NavigationMenu>
-              <div className="flex items-center gap-2">
-                <Link href="/login">
-                  <Button variant="ghost">Login</Button>
-                </Link>
-                <Link href="/signup">
-                  <Button>Sign Up</Button>
-                </Link>
-              </div>
-            </>
-          ) : (
-            <div className="flex items-center gap-2">
-              <form className="relative ml-auto hidden sm:flex-initial">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search..."
-                  className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px]"
-                />
-              </form>
               <Sheet>
                 <SheetTrigger asChild>
                   <Button
@@ -177,10 +172,80 @@ export function Header() {
                 </SheetContent>
               </Sheet>
               <UserNav />
+            </>
+          ) : (
+            <div className="hidden md:flex items-center gap-2">
+              <Link href="/login">
+                <Button variant="ghost">Login</Button>
+              </Link>
+              <Link href="/signup">
+                <Button>Sign Up</Button>
+              </Link>
             </div>
           )}
+          <div className="md:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                        <Menu className="h-5 w-5" />
+                        <span className="sr-only">Open menu</span>
+                    </Button>
+                </SheetTrigger>
+                <SheetContent side="left">
+                    <div className="p-4">
+                         <Link href="/" className="flex items-center gap-2 mb-6">
+                            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                                <Shield className="h-5 w-5" />
+                            </div>
+                            <span className="font-headline text-xl font-semibold">
+                                SentinelWatch
+                            </span>
+                        </Link>
+                        <nav className="flex flex-col gap-4">
+                            {navLinks.map((link) => (
+                                <Link key={link.name} href={link.href} className="text-lg font-medium text-muted-foreground hover:text-foreground">
+                                    {link.name}
+                                </Link>
+                            ))}
+                             <Separator className="my-2"/>
+                              <Link href="/login">
+                                <Button variant="ghost" className="w-full justify-start">Login</Button>
+                              </Link>
+                              <Link href="/signup">
+                                <Button className="w-full justify-start">Sign Up</Button>
+                              </Link>
+                        </nav>
+                    </div>
+                </SheetContent>
+              </Sheet>
+          </div>
         </div>
       </div>
+
+      {/* Second Row for public routes */}
+      {isPublicRoute && (
+        <>
+          <Separator />
+          <div className="hidden h-12 items-center justify-center md:flex">
+            <NavigationMenu>
+              <NavigationMenuList>
+                {navLinks.map((link) => (
+                  <NavigationMenuItem key={link.name}>
+                    <NavigationMenuLink asChild>
+                      <Link
+                        href={link.href}
+                        className={navigationMenuTriggerStyle()}
+                      >
+                        {link.name}
+                      </Link>
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+        </>
+      )}
     </header>
   );
 }
