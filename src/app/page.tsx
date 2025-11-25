@@ -16,10 +16,8 @@ import {
   CheckCircle,
 } from 'lucide-react';
 import Image from 'next/image';
-import { FeatureCard } from '@/components/landing/feature-card';
 import { LandingFooter } from '@/components/landing/footer';
 import { Header } from '@/components/layout/header';
-import { Accordion } from '@/components/ui/accordion';
 
 const features = [
   {
@@ -30,6 +28,9 @@ const features = [
       'Instantly see who is active, idle, or offline. This helps managers understand team availability and engagement at a glance, ensuring resources are allocated effectively.',
     color: 'bg-blue-100 text-blue-700',
     href: '/real-time-status',
+    image: 'https://picsum.photos/seed/realtime/800/600',
+    imageAlt: 'Real-time status dashboard',
+    aiHint: 'dashboard analytics',
   },
   {
     value: 'feature-2',
@@ -39,6 +40,9 @@ const features = [
       'Capture screenshots at customizable intervals to maintain compliance and ensure work is on track. This feature provides a clear, visual record of activity, promoting transparency for both employees and managers.',
     color: 'bg-green-100 text-green-700',
     href: '/automatic-screenshots',
+    image: 'https://picsum.photos/seed/screenshots/800/600',
+    imageAlt: 'Automatic screenshots gallery',
+    aiHint: 'desktop screenshot gallery',
   },
   {
     value: 'feature-3',
@@ -48,6 +52,9 @@ const features = [
       'Track which applications and websites employees use during work hours. This data helps identify productivity patterns and ensures that company time is used effectively.',
     color: 'bg-purple-100 text-purple-700',
     href: '/app-usage',
+    image: 'https://picsum.photos/seed/app-usage/800/600',
+    imageAlt: 'App and website usage chart',
+    aiHint: 'usage chart',
   },
   {
     value: 'feature-4',
@@ -57,6 +64,9 @@ const features = [
       'Receive automatic alerts when an employee is inactive for a configurable period. This helps managers address potential disengagement and supports employees in maintaining focus.',
     color: 'bg-rose-100 text-rose-700',
     href: '/idle-time-detection',
+    image: 'https://picsum.photos/seed/idle-time/800/600',
+    imageAlt: 'Idle time detection alert',
+    aiHint: 'alert notification',
   },
   {
     value: 'feature-5',
@@ -66,6 +76,9 @@ const features = [
       "Visualize an employee's entire workday with a detailed, chronological timeline. This provides a clear overview of active periods, breaks, and idle time, making performance reviews more objective.",
     color: 'bg-amber-100 text-amber-700',
     href: '/activity-timeline',
+    image: 'https://picsum.photos/seed/timeline/800/600',
+    imageAlt: 'Activity timeline visualization',
+    aiHint: 'gantt chart',
   },
   {
     value: 'feature-6',
@@ -75,6 +88,9 @@ const features = [
       'Analyze historical data to identify productivity trends across teams and individuals. These insights empower organizers to make informed decisions for workflow optimization and team well-being.',
     color: 'bg-indigo-100 text-indigo-700',
     href: '/productivity-trends',
+    image: 'https://picsum.photos/seed/trends/800/600',
+    imageAlt: 'Productivity trends graph',
+    aiHint: 'line graph',
   },
 ];
 
@@ -88,9 +104,6 @@ const aboutFeatures = [
 ];
 
 export default function LandingPage() {
-  const [expandedFeature, setExpandedFeature] = useState<string | undefined>(
-    undefined
-  );
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
@@ -153,7 +166,7 @@ export default function LandingPage() {
               </div>
               <div>
                 <Image
-                  src="https://picsum.photos/seed/tech-abstract/800/600"
+                  src="https://picsum.photos/seed/about-platform/800/600"
                   alt="About SentinelWatch Platform"
                   width={800}
                   height={600}
@@ -168,7 +181,7 @@ export default function LandingPage() {
         {/* Feature Section */}
         <section id="features" className="py-20 md:py-28">
           <div className="container mx-auto px-4">
-            <div className="mx-auto max-w-3xl text-center">
+            <div className="mx-auto max-w-3xl text-center mb-16">
               <h2 className="font-headline text-3xl font-bold text-gray-900 md:text-4xl">
                 Powerful Employee Activity Monitoring
               </h2>
@@ -177,19 +190,40 @@ export default function LandingPage() {
                 helps you build a more productive and secure workplace.
               </p>
             </div>
-            <div
-              className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-            >
-              {features.map((feature) => (
-                <FeatureCard
-                  key={feature.value}
-                  value={feature.value}
-                  icon={feature.icon}
-                  title={feature.title}
-                  description={feature.description}
-                  color={feature.color}
-                  href={feature.href}
-                />
+            <div className="space-y-20">
+              {features.map((feature, index) => (
+                 <div key={feature.value} className="grid md:grid-cols-2 gap-12 items-center">
+                    <div className={`space-y-6 ${index % 2 === 1 ? 'md:order-last' : ''}`}>
+                      <div className='flex items-center gap-4'>
+                        <div
+                          className={`w-14 h-14 rounded-full flex items-center justify-center shrink-0 ${feature.color}`}
+                        >
+                          {feature.icon}
+                        </div>
+                        <h3 className="font-headline text-2xl font-bold text-gray-900 md:text-3xl">
+                          {feature.title}
+                        </h3>
+                      </div>
+                      <p className="text-gray-600">
+                        {feature.description}
+                      </p>
+                      <Button asChild variant="outline">
+                        <Link href={feature.href}>
+                          Open Page <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                    <div>
+                      <Image
+                        src={feature.image}
+                        alt={feature.imageAlt}
+                        width={800}
+                        height={600}
+                        className="rounded-lg shadow-lg"
+                        data-ai-hint={feature.aiHint}
+                      />
+                    </div>
+                 </div>
               ))}
             </div>
           </div>
