@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Windows, Apple, Monitor, ChevronRight } from 'lucide-react';
+import { Laptop, Apple, Monitor, ChevronRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 const platforms = [
   {
     name: 'Windows',
-    icon: <Windows className="h-10 w-10 text-blue-500" />,
+    icon: <Laptop className="h-10 w-10 text-blue-500" />,
     version: 'Supports Windows 7, 8, 10, 11',
     description: 'Track your time seamlessly on your Windows device with our full-featured desktop application.',
   },
