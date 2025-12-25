@@ -133,7 +133,7 @@ const bottomBar = {
         { name: "CCPA", image: "/ccpa.svg" },
         { name: "HIPAA", image: "/hipaa.svg" }
     ],
-    copyright: "© 2025 WebWork Time Tracker, Inc.",
+    copyright: "© 2025 SentinelWatch, Inc.",
     legal: [
         { name: 'Privacy Policy', href: '/privacy-policy' },
         { name: 'Terms of Service', href: '/terms-of-service' },
