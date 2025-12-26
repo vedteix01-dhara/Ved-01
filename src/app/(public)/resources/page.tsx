@@ -11,7 +11,7 @@ import {
   Rocket,
   Search,
   Server,
-  SitemapIcon,
+  Network,
   Code2,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -84,7 +84,7 @@ const resources = [
     href: '/resources/status',
   },
   {
-    icon: <SitemapIcon className="h-8 w-8 text-primary" />,
+    icon: <Network className="h-8 w-8 text-primary" />,
     title: 'Sitemap',
     description: 'Get an overview of all the pages available on our website.',
     href: '/resources/sitemap',
