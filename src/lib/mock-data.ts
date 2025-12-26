@@ -1,4 +1,5 @@
 
+
 export const teams = [
   {
     id: 'team-design',
@@ -150,4 +151,89 @@ export const helpArticles = [
     { id: 'manage-subscription', title: 'Manage your subscription and payment methods', isPopular: false, category: 'billing', content: '<p>Content for managing subscription.</p>' },
     { id: 'data-privacy', title: 'Our commitment to your data privacy', isPopular: false, category: 'privacy', content: '<p>Content for data privacy.</p>' },
     { id: 'security-overview', title: 'Security at SentinelWatch: An Overview', isPopular: false, category: 'privacy', content: '<p>Content for security overview.</p>' },
+];
+
+export const blogCategories = [
+    { id: 'productivity', name: 'Productivity' },
+    { id: 'remote-work', name: 'Remote Work' },
+    { id: 'case-studies', name: 'Case Studies' },
+    { id: 'company-news', name: 'Company News' },
+]
+
+export const blogPosts = [
+  {
+    slug: '10-tips-for-boosting-team-productivity',
+    title: '10 Tips for Boosting Team Productivity in 2024',
+    excerpt: 'Discover proven strategies to enhance your team\'s efficiency and output in the modern workplace.',
+    image: 'https://picsum.photos/seed/blog1/800/600',
+    category: 'Productivity',
+    date: 'August 5, 2024',
+    author: { name: 'Jane Doe', avatar: 'https://picsum.photos/seed/author1/40/40' },
+    content: `
+      <p>In today's fast-paced world, team productivity is more important than ever. Here are 10 tips to help your team succeed:</p>
+      <ol>
+        <li><strong>Set Clear Goals:</strong> Ensure every team member knows what they are working towards.</li>
+        <li><strong>Encourage Open Communication:</strong> Use tools like Slack and regular meetings to keep everyone aligned.</li>
+        <li><strong>Provide the Right Tools:</strong> Equip your team with the best software, like SentinelWatch, to streamline their workflow.</li>
+        <li><strong>Promote a Healthy Work-Life Balance:</strong> Encourage regular breaks and time off to prevent burnout.</li>
+        <li><strong>Recognize and Reward Good Work:</strong> Acknowledging hard work can be a huge motivator.</li>
+        <li><strong>Foster a Positive Work Environment:</strong> A happy team is a productive team.</li>
+        <li><strong>Invest in Training and Development:</strong> Help your team members grow their skills.</li>
+        <li><strong>Streamline Workflows:</strong> Identify and eliminate bottlenecks in your processes.</li>
+        <li><strong>Embrace Flexibility:</strong> Allow for flexible work hours or remote work options if possible.</li>
+        <li><strong>Use Data to Make Decisions:</strong> Leverage productivity data to identify areas for improvement.</li>
+      </ol>
+      <p>By implementing these strategies, you can create a more productive and engaged team.</p>
+    `
+  },
+  {
+    slug: 'the-rise-of-remote-work',
+    title: 'The Rise of Remote Work: How to Adapt and Thrive',
+    excerpt: 'Remote work is here to stay. Learn how to build a successful remote team culture and infrastructure.',
+    image: 'https://picsum.photos/seed/blog2/800/600',
+    category: 'Remote Work',
+    date: 'July 28, 2024',
+    author: { name: 'John Smith', avatar: 'https://picsum.photos/seed/author2/40/40' },
+    content: '<p>Content for The Rise of Remote Work...</p>'
+  },
+  {
+    slug: 'case-study-how-acme-corp-increased-efficiency',
+    title: 'Case Study: How Acme Corp Increased Efficiency by 30%',
+    excerpt: 'A deep dive into how Acme Corp used SentinelWatch to identify bottlenecks and improve their overall productivity.',
+    image: 'https://picsum.photos/seed/blog3/800/600',
+    category: 'Case Studies',
+    date: 'July 21, 2024',
+    author: { name: 'Emily White', avatar: 'https://picsum.photos/seed/author3/40/40' },
+    content: '<p>Content for Case Study: How Acme Corp Increased Efficiency...</p>'
+  },
+   {
+    slug: 'announcing-sentinelwatch-v3',
+    title: 'Announcing SentinelWatch v3.0: A New Era of Productivity',
+    excerpt: 'We are thrilled to announce the launch of SentinelWatch v3.0, packed with new features and improvements.',
+    image: 'https://picsum.photos/seed/blog4/800/600',
+    category: 'Company News',
+    date: 'July 15, 2024',
+    author: { name: 'Alex Ray', avatar: 'https://picsum.photos/seed/ceo/40/40' },
+    content: '<p>Content for Announcing SentinelWatch v3.0...</p>'
+  },
+  {
+    slug: 'managing-distributed-teams-effectively',
+    title: 'Managing Distributed Teams Effectively',
+    excerpt: 'Learn the best practices for managing teams spread across different time zones and locations.',
+    image: 'https://picsum.photos/seed/blog5/800/600',
+    category: 'Remote Work',
+    date: 'July 10, 2024',
+    author: { name: 'Sarah Jones', avatar: 'https://picsum.photos/seed/cto/40/40' },
+    content: '<p>Content for Managing Distributed Teams...</p>'
+  },
+  {
+    slug: 'the-psychology-of-productivity',
+    title: 'The Psychology of Productivity: What Motivates Us to Work',
+    excerpt: 'An exploration of the psychological factors that drive productivity and how to leverage them.',
+    image: 'https://picsum.photos/seed/blog6/800/600',
+    category: 'Productivity',
+    date: 'July 1, 2024',
+    author: { name: 'Dr. Alan Grant', avatar: 'https://picsum.photos/seed/author4/40/40' },
+    content: '<p>Content for The Psychology of Productivity...</p>'
+  }
 ];
