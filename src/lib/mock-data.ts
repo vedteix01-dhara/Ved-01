@@ -127,3 +127,27 @@ export const liveViewEmployees = [
   { id: '7', name: 'George White', role: 'Designer', status: 'Active', avatar: '7', screenUrl: 'https://picsum.photos/seed/lv7/600/338' },
   { id: '8', name: 'Hannah Black', role: 'Developer', status: 'Offline', avatar: '8', screenUrl: 'https://picsum.photos/seed/lv8/600/338' },
 ];
+
+export const helpCategories = [
+    { id: 'getting-started', title: 'Getting Started', articles: ['how-to-install', 'setting-up-your-team'] },
+    { id: 'features', title: 'Features', articles: ['time-tracking-guide', 'understanding-screenshots'] },
+    { id: 'billing', title: 'Account & Billing', articles: ['how-to-upgrade', 'manage-subscription'] },
+    { id: 'privacy', title: 'Privacy & Security', articles: ['data-privacy', 'security-overview'] },
+];
+
+export const helpArticles = [
+    { 
+      id: 'how-to-install', 
+      title: 'How to install the SentinelWatch desktop tracker', 
+      isPopular: true,
+      category: 'getting-started',
+      content: `<h3>Step 1: Download the Tracker</h3><p>First, navigate to the "Download" section of our website and choose the appropriate version for your operating system (Windows, macOS, or Linux).</p><h3>Step 2: Run the Installer</h3><p>Once downloaded, open the installer file. Follow the on-screen instructions to complete the installation process. You may need to grant certain permissions for the application to function correctly.</p><h3>Step 3: Log In</h3><p>After installation, launch the SentinelWatch application and log in using your employee credentials. Once logged in, the tracker will start monitoring your activity automatically based on the policies set by your administrator.</p>`
+    },
+    { id: 'setting-up-your-team', title: 'Setting up your team for the first time', isPopular: false, category: 'getting-started', content: '<p>Content for setting up your team.</p>' },
+    { id: 'time-tracking-guide', title: 'A complete guide to time tracking', isPopular: true, category: 'features', content: '<p>Content for time tracking guide.</p>' },
+    { id: 'understanding-screenshots', title: 'Understanding how screenshots work', isPopular: false, category: 'features', content: '<p>Content for understanding screenshots.</p>' },
+    { id: 'how-to-upgrade', title: 'How to upgrade your subscription plan', isPopular: true, category: 'billing', content: '<p>Content for upgrading plan.</p>' },
+    { id: 'manage-subscription', title: 'Manage your subscription and payment methods', isPopular: false, category: 'billing', content: '<p>Content for managing subscription.</p>' },
+    { id: 'data-privacy', title: 'Our commitment to your data privacy', isPopular: false, category: 'privacy', content: '<p>Content for data privacy.</p>' },
+    { id: 'security-overview', title: 'Security at SentinelWatch: An Overview', isPopular: false, category: 'privacy', content: '<p>Content for security overview.</p>' },
+];
