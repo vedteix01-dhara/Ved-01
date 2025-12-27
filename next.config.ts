@@ -52,6 +52,12 @@ const nextConfig: NextConfig = {
         hostname: 'wise.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.worldvectorlogo.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
