@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.worldvectorlogo.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
