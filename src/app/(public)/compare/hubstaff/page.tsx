@@ -163,7 +163,7 @@ export default function HubstaffAlternativePage() {
                         <Card key={index} className="p-6">
                             <CardContent className="p-0">
                                 <div className="flex mb-2">
-                                    {[...Array(5)].map(i => <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />)}
+                                    {[...Array(5)].map((_, i) => <Star key={i} className="h-5 w-5 text-yellow-400 fill-yellow-400" />)}
                                 </div>
                                 <p className="text-muted-foreground italic">"{review.quote}"</p>
                                 <div className="mt-4 text-right">
